@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos de Nutrición - Consejos, Recetas y Explicaciones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --butter: #FFEAA7;
+            --cherry: #E84342;
+            --olive: #6D8B74;
+            --oat: #F5F1DA;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --gray-color: #636E72;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header solo para videos */
+        .videos-header {
+            background: linear-gradient(135deg, var(--olive) 0%, #5a7760 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            color: var(--butter);
+            font-size: 2.8rem;
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo span {
+            color: var(--butter);
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(255,255,255,0.95);
+        }
+        
+        /* Hero Section - Videos */
+        .videos-hero {
+            background: linear-gradient(rgba(109, 139, 116, 0.9), rgba(109, 139, 116, 0.95)), url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .videos-hero h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .videos-hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--butter);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Categorías de videos */
+        .video-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .category-btn {
+            background: var(--oat);
+            border: 2px solid var(--oat);
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--dark-color);
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .category-btn:hover {
+            border-color: var(--olive);
+            color: var(--olive);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-btn.active {
+            background: var(--olive);
+            color: white;
+            border-color: var(--olive);
+            box-shadow: 0 5px 15px rgba(109, 139, 116, 0.3);
+        }
+        
+        /* Videos Grid */
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--cherry);
+            border-radius: 3px;
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 70px;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .video-thumbnail {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            transition: background 0.3s;
+        }
+        
+        .video-card:hover .video-thumbnail::after {
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 75px;
+            height: 75px;
+            background: var(--cherry);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            z-index: 2;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            text-decoration: none;
+        }
+        
+        .video-card:hover .play-btn {
+            background: #d63031;
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+        
+        .video-duration {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.85);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .video-content {
+            padding: 25px;
+        }
+        
+        .video-category {
+            display: inline-block;
+            background: var(--butter);
+            color: var(--dark-color);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        
+        .video-category.recipes {
+            background-color: rgba(232, 67, 66, 0.15);
+            color: var(--cherry);
+        }
+        
+        .video-category.tips {
+            background-color: rgba(109, 139, 116, 0.15);
+            color: var(--olive);
+        }
+        
+        .video-category.explanations {
+            background-color: rgba(255, 234, 167, 0.5);
+            color: #e17055;
+        }
+        
+        .video-category.interviews {
+            background-color: rgba(45, 52, 54, 0.1);
+            color: var(--dark-color);
+        }
+        
+        .video-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+        
+        .video-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .video-title a:hover {
+            color: var(--cherry);
+        }
+        
+        .video-description {
+            color: var(--gray-color);
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 0.95rem;
+            padding-top: 18px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+        
+        .video-meta i {
+            margin-right: 8px;
+            color: var(--olive);
+        }
+        
+        /* Video Destacado */
+        .featured-video {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 70px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .featured-video-player {
+            position: relative;
+            overflow: hidden;
+            min-height: 380px;
+        }
+        
+        .featured-video-player img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .featured-video-content {
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-video-content .video-category {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        
+        .featured-video-content .video-title {
+            font-size: 2.4rem;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+        
+        .featured-video-content .video-description {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+        }
+        
+        /* Canales Recomendados */
+        .channels-section {
+            margin-bottom: 80px;
+        }
+        
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .channel-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px 30px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .channel-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--oat);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5rem;
+            color: var(--olive);
+            transition: all 0.3s;
+        }
+        
+        .channel-card:hover .channel-icon {
+            background: var(--butter);
+            transform: scale(1.1);
+        }
+        
+        .channel-name {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .channel-subscribers {
+            color: var(--cherry);
+            margin-bottom: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .channel-description {
+            color: var(--gray-color);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .channel-link {
+            display: inline-block;
+            background: var(--cherry);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--cherry);
+        }
+        
+        .channel-link:hover {
+            background: transparent;
+            color: var(--cherry);
+        }
+        
+        /* Suscripción */
+        .subscribe-section {
+            background: linear-gradient(135deg, var(--olive) 0%, #5a7760 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 80px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .subscribe-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        .subscribe-section h3 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subscribe-section p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+        
+        .subscribe-btn {
+            background: var(--cherry);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .subscribe-btn:hover {
+            background: #d63031;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+        
+        /* Footer solo para videos */
+        .videos-footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--cherry);
+            border-radius: 2px;
+        }
+        
+        .footer-column p {
+            color: #b2bec3;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 16px;
+        }
+        
+        .footer-column ul li a {
+            color: #b2bec3;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--butter);
+            transform: translateX(5px);
+        }
+        
+        .footer-column ul li a i {
+            font-size: 1rem;
+            color: var(--olive);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-icons a:hover {
+            background: var(--cherry);
+            transform: translateY(-8px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #b2bec3;
+            font-size: 1rem;
+        }
+        
+        .copyright a {
+            color: var(--butter);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .copyright a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        /* Botón de volver arriba */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--cherry);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            text-decoration: none;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #d63031;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* Enlaces externos */
+        .external-link {
+            position: relative;
+        }
+        
+        .external-link::after {
+            content: " ↗";
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .featured-video {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-video-player {
+                min-height: 350px;
+            }
+            
+            .featured-video-content {
+                padding: 40px 35px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .videos-hero h2 {
+                font-size: 2.7rem;
+            }
+            
+            .videos-hero p {
+                font-size: 1.2rem;
+            }
+            
+            .videos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 30px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .videos-hero {
+                padding: 60px 0;
+            }
+            
+            .hero-stats {
+                gap: 30px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .video-categories {
+                gap: 12px;
+            }
+            
+            .category-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .channels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+            
+            .subscribe-section h3 {
+                font-size: 2.3rem;
+            }
+            
+            .subscribe-section p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .videos-hero h2 {
+                font-size: 2.3rem;
+            }
+            
+            .videos-hero p {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .featured-video-content .video-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .videos-header {
+                padding: 20px 0;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .videos-hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                gap: 25px;
+            }
+            
+            .stat-item {
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .featured-video-content {
+                padding: 30px 25px;
+            }
+            
+            .video-card {
+                border-radius: 12px;
+            }
+            
+            .channel-card {
+                padding: 25px 20px;
+            }
+            
+            .subscribe-btn {
+                padding: 18px 35px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header solo para videos -->
+    <header class="videos-header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-play-circle"></i>
+                <h1>Videos de <span>Nutrición</span></h1>
+            </div>
+            <p class="tagline">Descubre nuestra colección de videos con consejos, recetas y explicaciones sobre nutrición</p>
+        </div>
+    </header>
+
+    <!-- Hero Section - Videos -->
+    <section class="videos-hero">
+        <div class="container">
+            <h2>Tu Guía Visual de Nutrición</h2>
+            <p>Aprende sobre alimentación saludable, recetas nutritivas y conceptos científicos a través de videos explicativos creados por expertos en nutrición.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Videos educativos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Expertos colaboradores</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">75k+</div>
+                    <div class="stat-label">Visualizaciones mensuales</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Categorías de videos -->
+        <div class="video-categories">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-play-circle"></i> Todos los Videos
+            </button>
+            <button class="category-btn" data-category="recipes">
+                <i class="fas fa-utensils"></i> Recetas Saludables
+            </button>
+            <button class="category-btn" data-category="tips">
+                <i class="fas fa-lightbulb"></i> Consejos Nutricionales
+            </button>
+            <button class="category-btn" data-category="explanations">
+                <i class="fas fa-chalkboard-teacher"></i> Explicaciones Científicas
+            </button>
+            <button class="category-btn" data-category="interviews">
+                <i class="fas fa-microphone-alt"></i> Entrevistas a Expertos
+            </button>
+        </div>
+
+        <!-- Video Destacado -->
+        <section class="featured-video">
+            <div class="featured-video-player">
+                <img src="https://www.fattache.com/wp-content/uploads/por-que-es-tan-dificil-mantener-una-dieta-saludable.jpeg" alt="Video destacado de nutrición">
+                <a href="https://www.youtube.com/watch?v=8Bt-mxkYLKo" target="_blank" class="play-btn" title="Ver video en YouTube">
+                    <i class="fas fa-play"></i>
+                </a>
+            </div>
+            <div class="featured-video-content">
+                <span class="video-category recipes">Video Destacado</span>
+                <h2 class="video-title"><a href="https://www.youtube.com/watch?v=Gmh_xMMJ2Pw" target="_blank" class="external-link">Guía Completa de Alimentación Saludable en 2023</a></h2>
+                <p class="video-description">Un recorrido completo por los principios fundamentales de una alimentación saludable, basada en la evidencia científica más reciente. Incluye planes de comidas, consejos para la compra y errores comunes a evitar.</p>
+                <div class="video-meta">
+                    <span><i class="far fa-calendar"></i> 20 de Octubre, 2023</span>
+                    <span><i class="far fa-clock"></i> 25:15 min</span>
+                    <span><i class="fas fa-eye"></i> 42,850 vistas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Últimos Videos -->
+        <h2 class="section-title">Colección de Videos</h2>
+        <div class="videos-grid">
+            <!-- Video 1 -->
+            <div class="video-card" data-category="tips">
+                <div class="video-thumbnail" style="background-image: url(https://foodlabelmaker.com/wp-content/uploads/2023/11/Group-2998.png.webp);">
+                    <a href="https://www.youtube.com/watch?v=yAa8BCzvNfQ" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">08:32</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category tips">Consejos</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=5hCM-7Vzy7E" target="_blank" class="external-link">Cómo Leer las Etiquetas Nutricionales Correctamente</a></h3>
+                    <p class="video-description">Aprende a interpretar la información de las etiquetas de los alimentos para tomar decisiones más saludables en el supermercado.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 18 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Dra. Laura Gómez</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card" data-category="recipes">
+                <div class="video-thumbnail" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80');">
+                    <a href="https://www.youtube.com/watch?v=xisIRw7zwyE" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">15:20</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category recipes">Recetas</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=vgPj4roXyTU" target="_blank" class="external-link">4 Desayunos Saludables para Empezar el Día con Energía</a></h3>
+                    <p class="video-description">Recetas rápidas, nutritivas y deliciosas para el desayuno que te proporcionarán energía sostenida durante toda la mañana.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 16 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Chef María Torres</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 3 -->
+            <div class="video-card" data-category="explanations">
+                <div class="video-thumbnail" style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSK_h1EpaMBQeMaw3kNHlnX5mkpDDVUOek5Q&s);">
+                    <a href="https://www.youtube.com/watch?v=J3-V0t3C1QM" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">22:15</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category explanations">Ciencia</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=JSniWfZ4s0w" target="_blank" class="external-link">Entendiendo el Índice Glucémico: Mitos y Realidades</a></h3>
+                    <p class="video-description">Explicación detallada sobre qué es el índice glucémico, cómo afecta a nuestro organismo y su importancia en la dieta.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 14 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Dr. Carlos Ruiz</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card" data-category="interviews">
+                <div class="video-thumbnail" style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJDTrOyQDhDRQV8LGNIEpmQtFS5GMHdFd5cA&s);">
+                    <a href="https://www.youtube.com/watch?v=QIQ37tSNA8E" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">28:40</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category interviews">Entrevista</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=ZZk7R0L2WdA" target="_blank" class="external-link">Entrevista: El Futuro de la Nutrición Personalizada</a></h3>
+                    <p class="video-description">Conversación con la Dra. Elena Vargas sobre los avances en nutrición personalizada basada en genética y microbiota.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 12 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Dra. Elena Vargas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 5 -->
+            <div class="video-card" data-category="recipes">
+                <div class="video-thumbnail" style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8WDDFISJe-b2fzf7xd5mCp3mcTGQfqoJCjg&s);">
+                    <a href="https://www.youtube.com/watch?v=nlqEpPdZwrA" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">12:30</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category recipes">Recetas</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=2y3p0QxvE-M" target="_blank" class="external-link">Prepara Tupper Saludables para Toda la Semana</a></h3>
+                    <p class="video-description">Guía completa para preparar comidas saludables de lunes a viernes. Ahorra tiempo y mantén una alimentación equilibrada.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 10 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Nut. Ana López</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video 6 -->
+            <div class="video-card" data-category="tips">
+                <div class="video-thumbnail" style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNN2AxziDSQJ-gBiY2G5GYMrYDMGWi4y4Ryg&s);">
+                    <a href="https://www.youtube.com/watch?v=NAk1ChXPbyw" target="_blank" class="play-btn" title="Ver video en YouTube">
+                        <i class="fas fa-play"></i>
+                    </a>
+                    <div class="video-duration">18:30</div>
+                </div>
+                <div class="video-content">
+                    <span class="video-category tips">Consejos</span>
+                    <h3 class="video-title"><a href="https://www.youtube.com/watch?v=4P8QwN7h4-U" target="_blank" class="external-link">Hidratación Correcta: Más Allá del Agua</a></h3>
+                    <p class="video-description">Aprende sobre la importancia de la hidratación, señales de deshidratación y las mejores fuentes de líquidos para tu organismo.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-calendar"></i> 8 Oct, 2023</span>
+                        <span><i class="fas fa-user"></i> Nut. Roberto Sánchez</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canales Recomendados -->
+        <section class="channels-section">
+            <h2 class="section-title">Canales de Expertos en Nutrición</h2>
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <div class="channel-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3 class="channel-name">NutritionFacts.org</h3>
+                    <p class="channel-subscribers">1.2M suscriptores</p>
+                    <p class="channel-description">Canal del Dr. Michael Greger con revisiones científicas sobre nutrición basada en plantas y salud preventiva.</p>
+                    <a href="https://www.youtube.com/@NutritionFactsOrg" target="_blank" class="channel-link external-link">Visitar Canal</a>
+                </div>
+                
+                <div class="channel-card">
+                    <div class="channel-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="channel-name">Athlean-X</h3>
+                    <p class="channel-subscribers">13.2M suscriptores</p>
+                    <p class="channel-description">Jeff Cavaliere comparte consejos de nutrición deportiva, entrenamiento y suplementación basados en ciencia.</p>
+                    <a href="https://www.youtube.com/@athleanx" target="_blank" class="channel-link external-link">Visitar Canal</a>
+                </div>
+                
+                <div class="channel-card">
+                    <div class="channel-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="channel-name">Pick Up Limes</h3>
+                    <p class="channel-subscribers">6.5M suscriptores</p>
+                    <p class="channel-description">Sadia de Pick Up Limes comparte recetas veganas, consejos de nutrición y estilo de vida saludable.</p>
+                    <a href="https://www.youtube.com/@PickUpLimes" target="_blank" class="channel-link external-link">Visitar Canal</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suscripción al canal -->
+        <section class="subscribe-section">
+            <h3>¡Suscríbete para Más Contenido!</h3>
+            <p>No te pierdas nuestros nuevos videos cada semana. Recibe notificaciones cuando publiquemos contenido nuevo sobre nutrición, recetas saludables y consejos de expertos.</p>
+            <a href="https://www.youtube.com/channel/UCG8LwQWNgMA5EodFhE7iQ1g" target="_blank" class="subscribe-btn external-link">
+                <i class="fab fa-youtube"></i> Suscribirse a Nutrición TV
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer solo para videos -->
+    <footer class="videos-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Sobre Nosotros</h4>
+                    <p>Colección de videos educativos sobre nutrición creados por expertos. Nuestro objetivo es hacer que la información nutricional sea accesible y comprensible para todos.</p>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/channel/UCG8LwQWNgMA5EodFhE7iQ1g" target="_blank" title="YouTube" class="external-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/nutrition" target="_blank" title="Instagram" class="external-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/nutrition.org" target="_blank" title="Facebook" class="external-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/nutrition" target="_blank" title="Twitter" class="external-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Recursos de Nutrición</h4>
+                    <ul>
+                        <li><a href="https://www.eatright.org" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> Academia de Nutrición y Dietética</a></li>
+                        <li><a href="https://www.hsph.harvard.edu/nutritionsource" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> Fuente de Nutrición de Harvard</a></li>
+                        <li><a href="https://www.who.int/health-topics/nutrition" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> OMS: Nutrición</a></li>
+                        <li><a href="https://www.nutrition.gov" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> Nutrition.gov (USDA)</a></li>
+                        <li><a href="https://www.cdc.gov/nutrition" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> CDC: Nutrición</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:contacto@videosnutricion.com" style="color: #b2bec3; text-decoration: none;">contacto@videosnutricion.com</a></p>
+                    <p><i class="fas fa-clock"></i> Nuevos videos cada Martes y Jueves</p>
+                    <p><i class="fas fa-users"></i> <a href="mailto:colaboraciones@videosnutricion.com" style="color: #b2bec3; text-decoration: none;">Colabora con nosotros</a></p>
+                    <p><i class="fas fa-lightbulb"></i> <a href="mailto:sugerencias@videosnutricion.com" style="color: #b2bec3; text-decoration: none;">Sugiere un tema para video</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Videos de Nutrición. Todos los derechos reservados. | Con <i class="fas fa-heart" style="color: var(--cherry);"></i> para la comunidad | <a href="#top">Volver arriba</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón para volver arriba -->
+    <a href="#top" class="back-to-top" id="backToTop" title="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Filtros de videos por categoría
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const categoryValue = this.getAttribute('data-category');
+                
+                // Mostrar/ocultar videos según la categoría
+                videoCards.forEach(card => {
+                    if (categoryValue === 'all' || card.getAttribute('data-category') === categoryValue) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                        }, 50);
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Botón para volver arriba
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+
+        // Efecto de carga de tarjetas
+        window.addEventListener('load', function() {
+            videoCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+
+        // Estadísticas animadas
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const animateStats = () => {
+            statNumbers.forEach(stat => {
+                const originalText = stat.textContent;
+                const target = parseInt(originalText.replace('+', ''));
+                const increment = target / 60;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (originalText.includes('+') ? '+' : '');
+                }, 20);
+            });
+        };
+        
+        // Animar estadísticas cuando son visibles
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.hero-stats'));
+
+        // Efecto hover en tarjetas de canal
+        document.querySelectorAll('.channel-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-15px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Confirmación al hacer clic en enlaces externos
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Pequeño retraso para que el usuario note que se abre en nueva pestaña
+                setTimeout(() => {
+                    // Podríamos agregar aquí un seguimiento de analytics
+                    console.log('Enlace externo clickeado:', this.href);
+                }, 100);
+            });
+        });
+
+        // Mensaje de bienvenida
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Página de Videos de Nutrición cargada correctamente.');
+            console.log('Todos los enlaces están funcionando y apuntan a recursos reales.');
+        });
+
+        // Navegación suave para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

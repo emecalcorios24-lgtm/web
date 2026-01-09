@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutri+ - Centro de Nutrición</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        /* Header */
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+}
+
+.logo img {
+         height: 38px;   /* ícono */
+         width: auto;
+}
+
+.logo h1 {
+          font-size: 1.7rem;  /* texto */
+         font-weight: 700;
+          line-height: 1;
+}
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #e8f5e9;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(76, 175, 80, 0.8), rgba(76, 175, 80, 0.8)), url('inicio.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: #4CAF50;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e8f5e9;
+            transform: translateY(-2px);
+        }
+        
+        /* Secciones */
+        section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2E7D32;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #4CAF50;
+        }
+        
+        
+        /* Blog/Vlog */
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .blog-post {
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .blog-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .blog-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #2E7D32;
+        }
+        
+        /* Recursos */
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .resource-card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-icon {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        
+        /* Formulario de contacto */
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2E7D32;
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-slogan {
+    font-size: 1.15rem;   
+    font-style: italic;
+    opacity: 0.9;
+    margin: 0;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #e8f5e9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="Logo.png.png" alt="Logo Xochitl Ríos">
+                <h1>METAMORFOSIS SALUDABLE</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nutricion">Nutrición</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="container">
+        <div class="hero">
+            <h2>Nutrición Saludable para una Vida Plena</h2>
+            <p>Descubre consejos, recetas y la guía profesional de nuestra nutrióloga para mejorar tu alimentación y bienestar.</p>
+            <a href="#contacto" class="btn">Agenda una Consulta</a>
+        </div>
+    </section>
+
+<!-- SECCIÓN MODIFICADA -->
+<section id="nutricion" class="container">
+    <h2 class="section-title">COMIENZA TU CAMBIO</h2>
+
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">
+        Para empezar con tu cambio, contesta este pequeño cuestionario para verificar
+        cómo te podemos ayudar y desde dónde podemos empezar.
+        Esto nos permitirá brindarte una atención más personalizada.
+    </p>
+
+    <div style="text-align: center;">
+        <a href="CuestionarioNutri.html" class="btn" style="background-color: #0eb98e; color: white;">
+            Contestar Cuestionario
+        </a>
+    </div>
+</section>
+
+
+    <!-- Sección Blog/Vlog -->
+    <section id="blog" class="container">
+        <h2 class="section-title">NOTICIAS SEMANALES</h2>
+        <p> Apoyate de estos consejos, reflexiones y novedades sobre nutrición para que puedas empezar a llevar un estilo de vida saludable.</p>
+        
+        <div class="blog-container">
+            <article class="blog-post">
+                <img src="comida_saludable.jpg" alt="Alimentación saludable" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-date">15 de Octubre, 2023</div>
+                    <h3 class="blog-title">5 Mitos sobre la Alimentación Saludable</h3>
+                    <p>Desmontamos algunos de los mitos más comunes sobre nutrición que pueden estar afectando tus hábitos alimenticios.</p>
+                    <a href="5-mitos.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #da9b2b; color: white;">Leer más</a>
+                </div>
+            </article>
+            
+            <article class="blog-post">
+                <img src="Meal-Preap.jpg" alt="Preparación de comidas" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-date">8 de Octubre, 2023</div>
+                    <h3 class="blog-title">Guía para Meal Prep Semanal</h3>
+                    <p>Aprende a organizar y preparar tus comidas para la semana, ahorrando tiempo y comiendo más saludable.</p>
+                    <a href="Guia_Meal-Prep.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #4f6815; color: white;">Leer más</a>
+                </div>
+            </article>
+            
+            <article class="blog-post">
+                <img src="superalimentos.jpg" alt="Superalimentos" class="blog-img">
+                <div class="blog-content">
+                    <div class="blog-date">1 de Octubre, 2023</div>
+                    <h3 class="blog-title">Superalimentos: ¿Realmente Funcionan?</h3>
+                    <p>Analizamos qué hay de cierto detrás de los llamados "superalimentos" y cómo incorporarlos en tu dieta.</p>
+                    <a href="superalimentos.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #75070c; color: white;">Leer más</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Sección de Recursos -->
+    <section id="recursos" class="container">
+        <h2 class="section-title">RECURSOS DE NUTRICIÓN</h2>
+        <p>Enlaces a noticias, videos informativos y otros recursos sobre nutrición y salud.</p>
+        
+        <div class="resources">
+            <div class="resource-card">
+                <div class="resource-icon">📰</div>
+                <h3>Noticias de Nutrición</h3>
+                <p>Mantente actualizado con las últimas noticias e investigaciones en el campo de la nutrición.</p>
+                <a href="Noticias.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #0c2c47; color: white;">Ver Noticias</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">🎬</div>
+                <h3>Videos Informativos</h3>
+                <p>Descubre nuestra colección de videos con consejos, recetas y explicaciones sobre nutrición.</p>
+                <a href="Videos Informativos.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #2E5743; color: white;">Ver Videos</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">📚</div>
+                <h3>Recetario Saludable</h3>
+                <p>Encuentra recetas deliciosas y nutritivas para todas las comidas del día.</p>
+                <a href="Recetario.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #BF512C; color: white;">Ver Recetas</a>
+            </div>
+            
+            <div class="resource-card">
+                <div class="resource-icon">📊</div>
+                <h3>Calculadoras Nutricionales</h3>
+                <p>Herramientas para calcular IMC, requerimientos calóricos y más.</p>
+                <a href="calculadora.html" class="btn" style="margin-top: 15px; padding: 8px 15px; background-color: #da9b2b; color: white;">Usar Herramientas</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="container">
+        <h2 class="section-title">CONTACTANOS</h2>
+        <p>¿Tienes preguntas o quieres agendar una consulta? Completa el siguiente formulario:</p>
+        
+        <div class="contact-form">
+            <form id="contactForm" action="Contacto.php" method="POST">
+    <div class="form-group">
+        <label for="name">Nombre:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="phone">Teléfono:</label>
+        <input type="tel" id="phone" name="phone">
+    </div>
+    
+    <div class="form-group">
+        <label for="message">Mensaje:</label>
+        <textarea id="message" name="message" required></textarea>
+    </div>
+    
+    <button type="submit" class="btn" style="background-color: #4CAF50; color: white;">
+        Enviar Mensaje
+    </button>
+</form>
+        </div>
+    </section>
+
+ <!-- Footer --> 
+  <footer>
+    <div class="container footer-content">
+        <h1 class="footer-title">METAMORFOSIS SALUDABLE</h1>
+        <p class="footer-slogan">“Renace en cada bocado”</p>
+    </div>
+</footer>
+
+    <script>
+        // JavaScript para hacer smooth scrolling en los enlaces del menú
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // JavaScript para agregar funcionalidad adicional a la tabla
+        document.querySelectorAll('.food-table tr').forEach(row => {
+            row.addEventListener('click', function() {
+                this.classList.toggle('highlighted');
+            });
+        });
+    </script>
+</body>
+</html>

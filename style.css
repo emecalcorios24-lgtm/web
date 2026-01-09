@@ -1,0 +1,244 @@
+/* =========================
+   RESET Y VARIABLES
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde: #2ecc71;
+    --verde-oscuro: #27ae60;
+    --azul: #00c6ff;
+    --azul-oscuro: #0072ff;
+    --naranja: #ff9f43;
+    --rosa: #ff6b81;
+    --texto: #2d3436;
+    --blanco: #ffffff;
+}
+
+/* =========================
+   BODY CON FONDO ANIMADO
+========================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        120deg,
+        var(--azul),
+        var(--verde),
+        var(--naranja),
+        var(--rosa)
+    );
+    background-size: 400% 400%;
+    animation: fondoMovimiento 15s ease infinite;
+    color: var(--texto);
+}
+
+/* Animación del fondo */
+@keyframes fondoMovimiento {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* =========================
+   TARJETA PRINCIPAL
+========================= */
+.hero {
+    position: relative;
+    max-width: 800px;
+    padding: 60px 50px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.25);
+    animation: entradaHero 1.3s ease forwards;
+    overflow: hidden;
+}
+
+/* Entrada principal */
+@keyframes entradaHero {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   EFECTOS DECORATIVOS
+========================= */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+    animation: flotar 8s ease-in-out infinite;
+}
+
+.hero::before {
+    background: var(--azul);
+    top: -80px;
+    left: -80px;
+}
+
+.hero::after {
+    background: var(--rosa);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 4s;
+}
+
+/* Flotación */
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(30px); }
+}
+
+/* =========================
+   TÍTULO CON ANIMACIÓN
+========================= */
+.hero h1 {
+    font-size: 3.2rem;
+    font-weight: 600;
+    background: linear-gradient(
+        90deg,
+        var(--verde),
+        var(--azul-oscuro)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    animation: tituloEntrada 1.5s ease;
+}
+
+/* Entrada del título */
+@keyframes tituloEntrada {
+    from {
+        letter-spacing: 10px;
+        opacity: 0;
+    }
+    to {
+        letter-spacing: 1px;
+        opacity: 1;
+    }
+}
+
+/* =========================
+   TEXTO
+========================= */
+.hero p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #444;
+    margin-bottom: 45px;
+    animation: fadeTexto 1.8s ease;
+}
+
+@keyframes fadeTexto {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   BOTÓN PREMIUM
+========================= */
+.boton-redireccion {
+    position: relative;
+    display: inline-block;
+    padding: 16px 45px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--blanco);
+    background: linear-gradient(
+        135deg,
+        var(--verde),
+        var(--azul-oscuro)
+    );
+    border-radius: 60px;
+    text-decoration: none;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+/* Efecto brillo */
+.boton-redireccion::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent
+    );
+    transition: all 0.6s ease;
+}
+
+.boton-redireccion:hover::before {
+    left: 100%;
+}
+
+.boton-redireccion:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.9rem;
+    color: #f1f1f1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 600px) {
+    .hero {
+        padding: 40px 25px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+}

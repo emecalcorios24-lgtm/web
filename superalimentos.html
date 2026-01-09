@@ -1,0 +1,1087 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Científico: Superalimentos ¿Realidad o Marketing?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8e44ad;
+            --secondary-color: #27ae60;
+            --accent-color: #e67e22;
+            --light-color: #f9f7fc;
+            --dark-color: #2c3e50;
+            --gray-color: #7f8c8d;
+            --border-color: #d5d8dc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--dark-color);
+            line-height: 1.7;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0,0,0,0.05);
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        /* Encabezado científico */
+        .science-header {
+            background: linear-gradient(135deg, #2c3e50, #4a235a);
+            color: white;
+            padding: 50px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .science-header:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .science-title {
+            font-size: 3.2rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .science-subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Portada del artículo */
+        .featured-article {
+            margin: 50px 0;
+        }
+        
+        .main-headline {
+            font-size: 2.6rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+        
+        .article-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray-color);
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .lead-paragraph {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--dark-color);
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .image-caption {
+            font-size: 0.95rem;
+            color: var(--gray-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        /* Contenido del artículo */
+        .article-content {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        
+        .article-content p {
+            margin-bottom: 25px;
+        }
+        
+        .article-content h2 {
+            font-size: 2rem;
+            margin: 60px 0 25px;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .article-content h3 i {
+            color: var(--accent-color);
+        }
+        
+        /* Definición científica */
+        .definition-box {
+            background-color: #f0e6f5;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .definition-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        /* Tabla de comparación */
+        .comparison-section {
+            margin: 60px 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .nutrient-score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .score-high {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--secondary-color);
+        }
+        
+        .score-medium {
+            background-color: rgba(241, 196, 15, 0.2);
+            color: #f39c12;
+        }
+        
+        .score-low {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+        
+        /* Análisis de superalimentos */
+        .superfood-analysis {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .superfood-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .superfood-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .superfood-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .superfood-content {
+            padding: 25px;
+        }
+        
+        .superfood-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .superfood-title {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+        }
+        
+        .superfood-origin {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            font-style: italic;
+        }
+        
+        .superfood-benefits {
+            margin: 20px 0;
+        }
+        
+        .benefit-list {
+            list-style-type: none;
+        }
+        
+        .benefit-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .benefit-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .superfood-reality {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .superfood-reality h4 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Sección de mitos vs realidad */
+        .myths-reality {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .myth-reality-item {
+            display: flex;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .myth-reality-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .myth-column, .reality-column {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .myth-column {
+            background-color: #ffeaea;
+            border-radius: 8px;
+            margin-right: 20px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .reality-column {
+            background-color: #e8f7f0;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .myth-column h4, .reality-column h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .myth-column h4 {
+            color: #e74c3c;
+        }
+        
+        .reality-column h4 {
+            color: var(--secondary-color);
+        }
+        
+        /* Guía de incorporación */
+        .incorporation-guide {
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+        
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .guide-step {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .guide-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Recetas prácticas */
+        .recipes-section {
+            margin: 60px 0;
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .recipe-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .recipe-content {
+            padding: 25px;
+        }
+        
+        .recipe-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .recipe-ingredients {
+            list-style-type: none;
+            margin: 15px 0;
+        }
+        
+        .recipe-ingredients li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .recipe-ingredients li:before {
+            content: "•";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+        
+        /* Conclusiones */
+        .conclusions {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 60px 0;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .point-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .point-icon {
+            background-color: var(--secondary-color);
+            color: white;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* Footer científico */
+        .science-footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .references {
+            background-color: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .references h4 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .references ul {
+            list-style-type: none;
+        }
+        
+        .references li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .science-title {
+                font-size: 2.5rem;
+            }
+            
+            .science-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .header-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-headline {
+                font-size: 2rem;
+            }
+            
+            .hero-image {
+                height: 300px;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .myth-reality-item {
+                flex-direction: column;
+            }
+            
+            .myth-column {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="science-header">
+        <div class="container">
+            <h1 class="science-title">Análisis Científico de la Nutrición</h1>
+            <p class="science-subtitle">Investigación basada en evidencia sobre alimentación y salud</p>
+            
+            <div class="header-meta">
+                <div class="meta-item">
+                    <i class="fas fa-microscope"></i>
+                    <span>Volumen 12 • Número 3 • 2023</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user-md"></i>
+                    <span>Dra. Laura Méndez, Nutricionista Clínica</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Lectura: 12 minutos</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <article class="featured-article">
+            <h1 class="main-headline">Superalimentos: ¿Realidad Científica o Estrategia de Marketing?</h1>
+            
+            <p class="article-subtitle">Un análisis exhaustivo de la evidencia científica detrás de los llamados "superalimentos" y su verdadero impacto en la salud</p>
+            
+            <img src="https://www.quironsalud.com/idcsalud-client/cm/images?locale=es_ES&idMmedia=2183679" alt="Variedad de superalimentos" class="hero-image">
+            <p class="image-caption">Una selección de alimentos comúnmente catalogados como "superalimentos". Foto: Unsplash</p>
+            
+            <div class="article-content">
+                <div class="lead-paragraph">
+                    <p>En la última década, el término "superalimento" ha inundado el mercado alimenticio, prometiendo beneficios extraordinarios para la salud. Desde las bayas de goji hasta la espirulina, estos productos se venden como soluciones milagrosas. Pero, ¿qué hay de cierto detrás de estas afirmaciones? En este análisis, revisamos la evidencia científica disponible para separar la realidad del marketing.</p>
+                </div>
+                
+                <div class="definition-box">
+                    <h3><i class="fas fa-book"></i> Definición Científica</h3>
+                    <p><strong>Superalimento:</strong> Término de marketing sin definición científica oficial que se utiliza para describir alimentos ricos en nutrientes considerados especialmente beneficiosos para la salud y el bienestar. Aunque algunos de estos alimentos tienen perfiles nutricionales destacables, la comunidad científica advierte sobre las afirmaciones exageradas y la falta de contexto en su promoción.</p>
+                </div>
+                
+                <h2>El Origen del Término "Superalimento"</h2>
+                <p>El concepto de "superalimento" no tiene sus raíces en la ciencia nutricional, sino en la mercadotecnia alimentaria. El término comenzó a popularizarse a principios del siglo XXI, coincidiendo con el aumento del interés por la alimentación saludable y los productos naturales. Según un análisis de la <em>Revista de Nutrición Clínica</em>, el uso del término en publicaciones científicas es mínimo, mientras que en medios de comunicación y marketing alimentario ha experimentado un crecimiento exponencial del 800% desde 2010.</p>
+                
+                <p>"El problema con el término 'superalimento' es que simplifica excesivamente la complejidad de la nutrición", explica el Dr. Javier Ruiz, catedrático de Nutrición de la Universidad de Barcelona. "Ningún alimento por sí solo puede compensar una dieta deficiente o un estilo de vida poco saludable".</p>
+                
+                <h2>Análisis Comparativo: Superalimentos vs Alimentos Comunes</h2>
+                <p>Para entender el verdadero valor de los superalimentos, es útil compararlos con alternativas más accesibles y económicas. La siguiente tabla muestra un análisis comparativo basado en datos nutricionales:</p>
+                
+                <div class="comparison-section">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Superalimento</th>
+                                <th>Nutriente Destacado</th>
+                                <th>Alternativa Común</th>
+                                <th>Comparación Nutricional</th>
+                                <th>Relación Coste-Beneficio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bayas de Goji</strong></td>
+                                <td>Antioxidantes, vitamina C</td>
+                                <td>Fresas, naranjas</td>
+                                <td><span class="nutrient-score score-medium">Similar contenido antioxidante</span></td>
+                                <td><span class="nutrient-score score-low">10x más caras</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quinoa</strong></td>
+                                <td>Proteína completa, fibra</td>
+                                <td>Lentejas, garbanzos</td>
+                                <td><span class="nutrient-score score-high">Ligeramente superior en proteína</span></td>
+                                <td><span class="nutrient-score score-low">3-4x más cara</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semillas de Chía</strong></td>
+                                <td>Omega-3, fibra, calcio</td>
+                                <td>Semillas de lino, nueces</td>
+                                <td><span class="nutrient-score score-medium">Similar perfil nutricional</span></td>
+                                <td><span class="nutrient-score score-low">5x más caras</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Espirulina</strong></td>
+                                <td>Proteína, hierro, vitamina B12</td>
+                                <td>Espinacas, huevos</td>
+                                <td><span class="nutrient-score score-high">Mayor densidad nutricional</span></td>
+                                <td><span class="nutrient-score score-low">Muy alto coste</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Maca</strong></td>
+                                <td>Adaptógeno, energía</td>
+                                <td>Avena, plátanos</td>
+                                <td><span class="nutrient-score score-medium">Evidencia científica limitada</span></td>
+                                <td><span class="nutrient-score score-low">15-20x más cara</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Açaí</strong></td>
+                                <td>Antioxidantes, fibra</td>
+                                <td>Arándanos, moras</td>
+                                <td><span class="nutrient-score score-medium">Similar capacidad antioxidante</span></td>
+                                <td><span class="nutrient-score score-low">8-10x más caro</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <h2>Análisis Científico de los Superalimentos Más Populares</h2>
+                <p>Examinemos con detalle algunos de los superalimentos más promocionados, evaluando tanto sus beneficios reales como las exageraciones comunes:</p>
+                
+                <div class="superfood-analysis">
+                    <!-- Card 1 -->
+                    <div class="superfood-card">
+                        <img src="https://hierbasdemexico.com.mx/blog/wp-content/uploads/2024/10/BAYAS-GOJI-destacada.jpg"alt="Bayas de Goji" class="superfood-image">
+                        <div class="superfood-content">
+                            <div class="superfood-header">
+                                <h3 class="superfood-title">Bayas de Goji</h3>
+                                <span class="superfood-origin">Tíbet/China</span>
+                            </div>
+                            <div class="superfood-benefits">
+                                <h4>Beneficios comprobados:</h4>
+                                <ul class="benefit-list">
+                                    <li>Alto contenido de antioxidantes</li>
+                                    <li>Fuente de vitamina C</li>
+                                    <li>Contiene zeaxantina (salud ocular)</li>
+                                </ul>
+                            </div>
+                            <div class="superfood-reality">
+                                <h4><i class="fas fa-search"></i> Realidad científica:</h4>
+                                <p>Estudios muestran que sus beneficios son similares a otras bayas más accesibles. Muchas afirmaciones (antiaging, anticancerígenas) carecen de evidencia sólida en humanos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="superfood-card">
+                        <img src="https://www.cuerpomente.com/medio/2020/10/21/quinoa_e0b09c78_1200x630.jpg" alt="Quinoa" class="superfood-image">
+                        <div class="superfood-content">
+                            <div class="superfood-header">
+                                <h3 class="superfood-title">Quinoa</h3>
+                                <span class="superfood-origin">Andes Sudamericanos</span>
+                            </div>
+                            <div class="superfood-benefits">
+                                <h4>Beneficios comprobados:</h4>
+                                <ul class="benefit-list">
+                                    <li>Proteína completa (todos los aminoácidos esenciales)</li>
+                                    <li>Alta en fibra y minerales</li>
+                                    <li>Sin gluten, buena alternativa a cereales</li>
+                                </ul>
+                            </div>
+                            <div class="superfood-reality">
+                                <h4><i class="fas fa-search"></i> Realidad científica:</h4>
+                                <p>Nutricionalmente superior a muchos cereales, pero legumbres como las lentejas ofrecen perfiles nutricionales similares a menor costo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="superfood-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8lO09e8HTpf2QuYF_YiYF_QwqTif_NkODmA&s" alt="Cúrcuma" class="superfood-image">
+                        <div class="superfood-content">
+                            <div class="superfood-header">
+                                <h3 class="superfood-title">Cúrcuma (Curcumina)</h3>
+                                <span class="superfood-origin">India/Sudeste Asiático</span>
+                            </div>
+                            <div class="superfood-benefits">
+                                <h4>Beneficios comprobados:</h4>
+                                <ul class="benefit-list">
+                                    <li>Propiedades antiinflamatorias</li>
+                                    <li>Potente antioxidante</li>
+                                    <li>Posibles beneficios cognitivos</li>
+                                </ul>
+                            </div>
+                            <div class="superfood-reality">
+                                <h4><i class="fas fa-search"></i> Realidad científica:</h4>
+                                <p>La curcumina tiene baja biodisponibilidad. Muchos estudios utilizan extractos concentrados o piperina (pimienta negra) para mejorar absorción.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Mitos vs Realidad: Desmontando Exageraciones</h2>
+                
+                <div class="myths-reality">
+                    <h3>Afirmaciones comunes vs Evidencia científica</h3>
+                    
+                    <div class="myth-reality-item">
+                        <div class="myth-column">
+                            <h4><i class="fas fa-times-circle"></i> MITO</h4>
+                            <p>"Los superalimentos pueden prevenir o curar enfermedades como el cáncer, diabetes o Alzheimer."</p>
+                        </div>
+                        <div class="reality-column">
+                            <h4><i class="fas fa-check-circle"></i> REALIDAD</h4>
+                            <p>Ningún alimento por sí solo puede prevenir o curar enfermedades complejas. Una dieta equilibrada en conjunto con un estilo de vida saludable reduce riesgos, pero no existe "alimento milagroso".</p>
+                        </div>
+                    </div>
+                    
+                    <div class="myth-reality-item">
+                        <div class="myth-column">
+                            <h4><i class="fas fa-times-circle"></i> MITO</h4>
+                            <p>"Cuanto más superalimentos consumas, más saludable estarás."</p>
+                        </div>
+                        <div class="reality-column">
+                            <h4><i class="fas fa-check-circle"></i> REALIDAD</h4>
+                            <p>El exceso de cualquier alimento, incluso nutricionalmente denso, puede ser contraproducente. Algunos superalimentos en grandes cantidades pueden interferir con medicamentos o causar efectos adversos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="myth-reality-item">
+                        <div class="myth-column">
+                            <h4><i class="fas fa-times-circle"></i> MITO</h4>
+                            <p>"Los superalimentos exóticos son nutricionalmente superiores a los alimentos locales."</p>
+                        </div>
+                        <div class="reality-column">
+                            <h4><i class="fas fa-check-circle"></i> REALIDAD</h4>
+                            <p>Muchos alimentos locales ofrecen perfiles nutricionales similares o superiores a menor costo y menor impacto ambiental. La diversidad alimentaria es más importante que alimentos específicos.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>¿Cómo Incorporar Superalimentos de Forma Inteligente?</h2>
+                <p>Si decides incluir superalimentos en tu dieta, es importante hacerlo de manera estratégica y realista. Sigue esta guía práctica:</p>
+                
+                <div class="incorporation-guide">
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <div class="step-number">1</div>
+                            <h4>Prioriza alimentos locales</h4>
+                            <p>Antes de buscar productos exóticos, explora alternativas locales con perfiles nutricionales similares. Las bayas locales suelen ser tan antioxidantes como las importadas.</p>
+                        </div>
+                        
+                        <div class="guide-step">
+                            <div class="step-number">2</div>
+                            <h4>Considera la relación coste-beneficio</h4>
+                            <p>Evalúa si el beneficio nutricional justifica el precio. En muchos casos, combinar alimentos comunes ofrece resultados similares a menor costo.</p>
+                        </div>
+                        
+                        <div class="guide-step">
+                            <div class="step-number">3</div>
+                            <h4>Integra, no sustituyas</h4>
+                            <p>Añade superalimentos a una dieta ya equilibrada, no como reemplazo de alimentos básicos. Son complementos, no sustitutos.</p>
+                        </div>
+                        
+                        <div class="guide-step">
+                            <div class="step-number">4</div>
+                            <h4>Diversifica siempre</h4>
+                            <p>No te obsesiones con un solo superalimento. La diversidad alimentaria es el verdadero "superpoder" nutricional.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Recetas Inteligentes con Superalimentos</h2>
+                <p>Estas recetas incorporan superalimentos de forma equilibrada y accesible:</p>
+                
+                <div class="recipes-section">
+                    <div class="recipes-grid">
+                        <!-- Receta 1 -->
+                        <div class="recipe-card">
+                            <img src="https://images.themodernproper.com/production/posts/2020/QuinoaBowl_4.jpg?w=1200&h=1200&q=60&fm=jpg&fit=crop&dm=1737605526&s=b91b6baac05eb76bd048a76d12f4a9cd" alt="Bowl de quinoa" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Bowl de Quinoa con Vegetales</h4>
+                                <ul class="recipe-ingredients">
+                                    <li>1 taza de quinoa cocida</li>
+                                    <li>½ aguacate</li>
+                                    <li>Vegetales variados al vapor</li>
+                                    <li>Semillas de chía (1 cucharada)</li>
+                                    <li>Aceite de oliva y limón</li>
+                                </ul>
+                                <p><strong>Beneficio:</strong> Combina la proteína completa de quinoa con grasas saludables y fibra.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Receta 2 -->
+                        <div class="recipe-card">
+                            <img src="https://www.riquisimo.net/wp-content/uploads/sites/11/2025/11/sc-smoothie-de-curcuma-y-platano-riquisimo.jpg?w=480&h=270&crop=1" alt="Smoothie de cúrcuma" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Smoothie Antiinflamatorio</h4>
+                                <ul class="recipe-ingredients">
+                                    <li>1 taza de leche vegetal</li>
+                                    <li>½ plátano congelado</li>
+                                    <li>1 cucharadita de cúrcuma</li>
+                                    <li>Pizca de pimienta negra</li>
+                                    <li>1 cucharadita de jengibre fresco</li>
+                                </ul>
+                                <p><strong>Beneficio:</strong> La pimienta aumenta la biodisponibilidad de la curcumina.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Receta 3 -->
+                        <div class="recipe-card">
+                            <img src="https://www.goya.com/wp-content/uploads/2023/10/chia-pudding.jpg" alt="Pudín de chía" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Pudín de Chía con Frutos Rojos</h4>
+                                <ul class="recipe-ingredients">
+                                    <li>3 cucharadas de semillas de chía</li>
+                                    <li>1 taza de leche de almendras</li>
+                                    <li>½ taza de frutos rojos</li>
+                                    <li>Miel al gusto</li>
+                                    <li>Canela en polvo</li>
+                                </ul>
+                                <p><strong>Beneficio:</strong> Rico en omega-3, fibra y antioxidantes. Dejar reposar 4 horas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conclusions">
+                    <h3><i class="fas fa-graduation-cap"></i> Conclusiones Científicas</h3>
+                    <p>Tras revisar la evidencia disponible, podemos establecer las siguientes conclusiones fundamentales:</p>
+                    
+                    <div class="key-points">
+                        <div class="point-item">
+                            <div class="point-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div>
+                                <h4>Contexto sobre milagros</h4>
+                                <p>Los "superalimentos" pueden ser nutritivos, pero ningún alimento por sí solo puede compensar una dieta desequilibrada o un estilo de vida poco saludable.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div>
+                                <h4>Diversidad vs productos específicos</h4>
+                                <p>Una dieta variada y equilibrada es más beneficiosa que el consumo aislado de cualquier "superalimento".</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div>
+                                <h4>Relación coste-beneficio cuestionable</h4>
+                                <p>Muchos alimentos locales ofrecen perfiles nutricionales similares a los superalimentos exóticos a una fracción del costo.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="point-item">
+                            <div class="point-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div>
+                                <h4>Evidencia científica limitada</h4>
+                                <p>Muchas afirmaciones sobre superalimentos se basan en estudios preliminares, en animales o con dosis irreales para el consumo humano.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+                        <h4><i class="fas fa-quote-left"></i> Palabras finales del experto</h4>
+                        <p>"El verdadero 'superpoder' nutricional no reside en alimentos exóticos individuales, sino en patrones dietéticos completos como la dieta mediterránea, rica en vegetales, frutas, granos integrales, legumbres y grasas saludables. En lugar de buscar atajos costosos, invierte en una alimentación variada, moderada y basada principalmente en alimentos mínimamente procesados."</p>
+                        <p style="text-align: right; font-weight: bold; margin-top: 15px;">— Dra. Laura Méndez, Nutricionista Clínica</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+    
+    <footer class="science-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3 class="footer-title">Referencias Científicas</h3>
+                <p>Este análisis se basa en estudios publicados en revistas científicas revisadas por pares.</p>
+                
+                <div class="references">
+                    <h4>Fuentes principales:</h4>
+                    <ul>
+                        <li>1. European Journal of Clinical Nutrition (2022). "Critical review of 'superfood' claims: A nutritional perspective".</li>
+                        <li>2. Journal of the Academy of Nutrition and Dietetics (2021). "Nutritional comparison of exotic vs local superfoods".</li>
+                        <li>3. Food & Nutrition Research (2020). "Bioavailability of nutrients in so-called superfoods".</li>
+                        <li>4. British Medical Journal (2019). "Marketing vs science: The superfood phenomenon".</li>
+                        <li>5. Nutrients (2023). "Systematic review of clinical trials on superfood efficacy".</li>
+                    </ul>
+                </div>
+                
+                <div class="copyright">
+                    <p>© 2023 Análisis Científico de la Nutrición • Publicación académica independiente</p>
+                    <p>Este contenido tiene fines educativos. Consulte a un profesional de la salud para recomendaciones personalizadas.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactividad para la tabla
+        document.addEventListener('DOMContentLoaded', function() {
+            // Efecto de resaltado en tabla
+            const tableRows = document.querySelectorAll('.comparison-table tbody tr');
+            tableRows.forEach(row => {
+                row.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f0f0f0';
+                });
+                
+                row.addEventListener('mouseleave', function() {
+                    if (Array.from(tableRows).indexOf(this) % 2 === 0) {
+                        this.style.backgroundColor = '#f9f9f9';
+                    } else {
+                        this.style.backgroundColor = 'white';
+                    }
+                });
+            });
+            
+            // Efecto de aparición para las tarjetas
+            const cards = document.querySelectorAll('.superfood-card, .guide-step, .recipe-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(card);
+            });
+            
+            // Efecto para las secciones de mitos vs realidad
+            const mythItems = document.querySelectorAll('.myth-reality-item');
+            mythItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-20px)';
+                item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, 300 + (index * 200));
+            });
+            
+            // Simular carga de imágenes
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.5s ease';
+                
+                // Simular carga progresiva
+                setTimeout(() => {
+                    img.style.opacity = '1';
+                }, 300);
+            });
+            
+            // Efecto de scroll para encabezado
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const header = document.querySelector('.science-header');
+                
+                if (scrollPosition > 100) {
+                    header.style.opacity = '0.95';
+                } else {
+                    header.style.opacity = '1';
+                }
+            });
+            
+            // Animación para los puntuaciones en la tabla
+            const nutrientScores = document.querySelectorAll('.nutrient-score');
+            nutrientScores.forEach(score => {
+                score.style.transform = 'scale(0.8)';
+                score.style.transition = 'transform 0.3s ease';
+                
+                setTimeout(() => {
+                    score.style.transform = 'scale(1)';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>

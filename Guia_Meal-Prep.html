@@ -1,0 +1,1004 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Definitiva: Meal Prep Semanal para una Vida Saludable</title>
+    <link rel="stylesheet" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvmPGtbeqZUYReF-OTzYTnnqA2FW8Msw8PXg&s">
+    <style>
+        :root {
+            --primary-color: #e74c3c;
+            --secondary-color: #2ecc71;
+            --accent-color: #f39c12;
+            --light-color: #fff9f2;
+            --dark-color: #333;
+            --gray-color: #666;
+            --border-color: #e0d6cc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #fefcf8;
+            color: var(--dark-color);
+            line-height: 1.7;
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 0 25px rgba(0,0,0,0.05);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        /* Encabezado estilo revista culinaria */
+        .magazine-header {
+            background: linear-gradient(135deg, var(--primary-color), #c0392b);
+            color: white;
+            padding: 40px 0 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .magazine-header:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .magazine-title {
+            font-size: 3.5rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .magazine-subtitle {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+        
+        .magazine-meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 1rem;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .meta-item {
+            background-color: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Portada del artículo */
+        .featured-article {
+            margin: 50px 0;
+        }
+        
+        .main-headline {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .article-subtitle {
+            font-size: 1.4rem;
+            color: var(--gray-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .lead-paragraph {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .image-caption {
+            font-size: 0.95rem;
+            color: var(--gray-color);
+            text-align: center;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+        
+        /* Contenido del artículo */
+        .article-content {
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        
+        .article-content p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .article-content h2 {
+            font-size: 2rem;
+            margin: 50px 0 25px;
+            color: var(--primary-color);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .article-content h3 {
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .article-content h3 i {
+            color: var(--accent-color);
+        }
+        
+        /* Secciones especiales */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .benefit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--secondary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .benefit-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        /* Plan semanal */
+        .weekly-plan {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 50px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .weekly-plan h2 {
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .day-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .day-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .day-meals {
+            list-style-type: none;
+        }
+        
+        .day-meals li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .day-meals li:before {
+            content: "•";
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        /* Lista de compras */
+        .shopping-list {
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 50px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .shopping-list h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+        
+        .list-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .list-category h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .list-items {
+            list-style-type: none;
+        }
+        
+        .list-items li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .list-items li input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+        }
+        
+        /* Preparación paso a paso */
+        .prep-steps {
+            counter-reset: step-counter;
+            margin: 50px 0;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 40px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            min-width: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .step-number:after {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+        }
+        
+        .step-content {
+            padding: 25px;
+            flex: 1;
+        }
+        
+        .step-content h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .step-image {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        /* Recetas destacadas */
+        .featured-recipes {
+            margin: 60px 0;
+        }
+        
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .recipe-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .recipe-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .recipe-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .recipe-content {
+            padding: 25px;
+        }
+        
+        .recipe-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .recipe-time {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            color: var(--gray-color);
+        }
+        
+        .recipe-time span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Consejos finales */
+        .final-tips {
+            background-color: #fff9e6;
+            border-radius: 10px;
+            padding: 40px;
+            margin: 50px 0;
+            border-left: 5px solid var(--accent-color);
+        }
+        
+        .final-tips h2 {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .tip-icon {
+            background-color: var(--accent-color);
+            color: white;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* Footer */
+        .magazine-footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .newsletter {
+            background-color: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .newsletter h4 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #c0392b;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .magazine-title {
+                font-size: 2.5rem;
+            }
+            
+            .magazine-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .magazine-meta {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .main-headline {
+                font-size: 2.2rem;
+            }
+            
+            .hero-image {
+                height: 300px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-image {
+                width: 100%;
+                height: 200px;
+                margin-top: 20px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .days-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="magazine-header">
+        <div class="container">
+            <h1 class="magazine-title">Cocina Inteligente</h1>
+            <p class="magazine-subtitle">Revista especializada en alimentación saludable y práctica</p>
+            <div class="magazine-meta">
+                <div class="meta-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>Edición Mayo 2023</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Especial Meal Prep</span>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Lectura: 10 min</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <article class="featured-article">
+            <h1 class="main-headline">Guía Definitiva para el Meal Prep Semanal: Organiza, Ahorra y Come Saludable</h1>
+            
+            <p class="article-subtitle">Descubre cómo dedicar solo 2-3 horas el domingo puede transformar completamente tu semana, ahorrándote tiempo, dinero y estrés alimenticio.</p>
+            
+            <img src="https://hips.hearstapps.com/hmg-prod/images/meal-prep-index-1566932947.png" alt="Comida preparada para la semana en recipientes" class="hero-image">
+            <p class="image-caption">Una semana completa de comidas saludables preparadas en solo unas horas. Foto: Unsplash</p>
+            
+            <div class="article-content">
+                <div class="lead-paragraph">
+                    <p>¿Te has encontrado alguna vez llegando a casa después de un largo día de trabajo, sin energía para cocinar y terminando pidiendo comida rápida? El meal prep semanal es la solución que has estado buscando. Esta práctica, que ha ganado popularidad en los últimos años, no es solo para atletas o influencers fitness, sino para cualquier persona que quiera simplificar su vida y mejorar su alimentación.</p>
+                </div>
+                
+                <h2>¿Qué es exactamente el Meal Prep?</h2>
+                <p>El meal prep, abreviatura de "meal preparation" o preparación de comidas, es el proceso de planificar y preparar comidas con anticipación, generalmente para toda la semana. No se trata solo de cocinar grandes cantidades de comida y dividirlas en tuppers (aunque eso es parte), sino de un sistema organizado que incluye planificación, compra, preparación y almacenamiento estratégico.</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Ahorro de tiempo</h4>
+                        <p>Dedicando 2-3 horas el domino, ahorras más de 10 horas durante la semana que pasarías cocinando y limpiando cada día.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h4>Ahorro económico</h4>
+                        <p>Reduce significativamente el gasto en comida para llevar, restaurantes y desperdicio de alimentos.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4>Mejor salud</h4>
+                        <p>Controlas exactamente lo que comes, asegurando una alimentación equilibrada y nutritiva cada día.</p>
+                    </div>
+                    
+                    <div class="benefit-card">
+                        <div class="benefit-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Reducción del estrés</h4>
+                        <p>Eliminas la constante pregunta "¿qué voy a comer hoy?" y la presión de cocinar después de un día agotador.</p>
+                    </div>
+                </div>
+                
+                <h2>El Método de los 4 Pasos para el Meal Prep Perfecto</h2>
+                <p>Para que tu meal prep sea exitoso y sostenible, sigue este sistema probado que hemos desarrollado con nutricionistas y chefs profesionales:</p>
+                
+                <div class="prep-steps">
+                    <!-- Paso 1 -->
+                    <div class="step">
+                        <div class="step-number"></div>
+                        <div class="step-content">
+                            <h4>Planificación estratégica</h4>
+                            <p>Antes de comprar o cocinar nada, dedica 20-30 minutos a planificar. Decide qué comidas vas a preparar para la semana, considerando tu horario, preferencias y necesidades nutricionales. Incluye desayunos, almuerzos, cenas y snacks. Crea un menú balanceado que incluya proteínas, carbohidratos complejos, grasas saludables y vegetales en cada comida principal.</p>
+                            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Planificación de comidas en papel" class="step-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 2 -->
+                    <div class="step">
+                        <div class="step-number"></div>
+                        <div class="step-content">
+                            <h4>Compra inteligente</h4>
+                            <p>Con tu menú planificado, crea una lista de compras organizada por secciones del supermercado (vegetales, proteínas, lácteos, etc.). Esto no solo ahorra tiempo en la tienda, sino que también evita compras impulsivas. Considera comprar a granel ingredientes básicos como arroz, quinoa, legumbres y congelar proteínas para ahorrar dinero.</p>
+                            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Compra de alimentos saludables" class="step-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 3 -->
+                    <div class="step">
+                        <div class="step-number"></div>
+                        <div class="step-content">
+                            <h4>Cocina por lotes</h4>
+                            <p>Dedica tu sesión de meal prep (generalmente domingo) a cocinar por lotes. Comienza con los alimentos que toman más tiempo (como granos y legumbres), luego proteínas (pollo, pescado, tofu), y finalmente vegetales. Utiliza múltiples métodos de cocción simultáneamente: horno, estufa, olla instantánea. Esto maximiza tu eficiencia en la cocina.</p>
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Cocina por lotes" class="step-image">
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 4 -->
+                    <div class="step">
+                        <div class="step-number"></div>
+                        <div class="step-content">
+                            <h4>Almacenamiento adecuado</h4>
+                            <p>Invierte en buenos recipientes herméticos de diferentes tamaños. Almacena las comidas en porciones individuales para facilitar el consumo. Coloca las comidas que consumirás primero en la parte frontal del refrigerador. Congela las comidas para más adelante en la semana para mantener su frescura. Etiqueta los recipientes con la fecha y contenido.</p>
+                            <img src="https://static.wixstatic.com/media/d63eb2_54c8be4da4b642c4a3b9302f6efa8b16~mv2.jpg/v1/fill/w_568,h_394,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/d63eb2_54c8be4da4b642c4a3b9302f6efa8b16~mv2.jpg" alt="Almacenamiento de comida preparada" class="step-image">
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Plan Semanal de Meal Prep para Principiantes</h2>
+                <p>Para ayudarte a comenzar, hemos diseñado este plan semanal equilibrado que puedes adaptar según tus preferencias:</p>
+                
+                <div class="weekly-plan">
+                    <h2>Menú Semanal de Meal Prep</h2>
+                    <div class="days-grid">
+                        <div class="day-card">
+                            <h4>Lunes <span>🌱</span></h4>
+                            <ul class="day-meals">
+                                <li>Ensalada de quinoa con pollo</li>
+                                <li>Verduras asadas</li>
+                                <li>Yogur con frutos rojos</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="day-card">
+                            <h4>Martes <span>🥘</span></h4>
+                            <ul class="day-meals">
+                                <li>Salteado de tofu con vegetales</li>
+                                <li>Arroz integral</li>
+                                <li>Manzana con mantequilla de almendras</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="day-card">
+                            <h4>Miércoles <span>🐟</span></h4>
+                            <ul class="day-meals">
+                                <li>Salmón al horno con limón</li>
+                                <li>Espárragos a la plancha</li>
+                                <li>Batata asada</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="day-card">
+                            <h4>Jueves <span>🍲</span></h4>
+                            <ul class="day-meals">
+                                <li>Guiso de lentejas</li>
+                                <li>Ensalada verde</li>
+                                <li>Naranja</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="day-card">
+                            <h4>Viernes <span>🥗</span></h4>
+                            <ul class="day-meals">
+                                <li>Wrap de pollo y aguacate</li>
+                                <li>Crudités con hummus</li>
+                                <li>Plátano</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Lista de Compras para tu Primera Semana</h2>
+                <p>Esta lista básica te servirá para preparar el menú semanal propuesto. Ajusta las cantidades según el número de personas:</p>
+                
+                <div class="shopping-list">
+                    <h2>Lista de Compras - Meal Prep Semanal</h2>
+                    <div class="list-columns">
+                        <div class="list-category">
+                            <h4>Proteínas</h4>
+                            <ul class="list-items">
+                                <li><input type="checkbox"> Pechugas de pollo (500g)</li>
+                                <li><input type="checkbox"> Salmón fresco (2 filetes)</li>
+                                <li><input type="checkbox"> Tofu firme (400g)</li>
+                                <li><input type="checkbox"> Lentejas secas (400g)</li>
+                                <li><input type="checkbox"> Huevos (6 unidades)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="list-category">
+                            <h4>Vegetales</h4>
+                            <ul class="list-items">
+                                <li><input type="checkbox"> Espinacas (200g)</li>
+                                <li><input type="checkbox"> Brócoli (1 cabeza)</li>
+                                <li><input type="checkbox"> Pimientos (2 unidades)</li>
+                                <li><input type="checkbox"> Zanahorias (4 unidades)</li>
+                                <li><input type="checkbox"> Cebollas (2 unidades)</li>
+                                <li><input type="checkbox"> Espárragos (1 manojo)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="list-category">
+                            <h4>Granos y Legumbres</h4>
+                            <ul class="list-items">
+                                <li><input type="checkbox"> Quinoa (250g)</li>
+                                <li><input type="checkbox"> Arroz integral (250g)</li>
+                                <li><input type="checkbox"> Tortillas integrales (4 unidades)</li>
+                                <li><input type="checkbox"> Avena (200g)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="list-category">
+                            <h4>Fruta y Snacks</h4>
+                            <ul class="list-items">
+                                <li><input type="checkbox"> Plátanos (4 unidades)</li>
+                                <li><input type="checkbox"> Manzanas (4 unidades)</li>
+                                <li><input type="checkbox"> Frutos rojos (200g)</li>
+                                <li><input type="checkbox"> Naranjas (3 unidades)</li>
+                                <li><input type="checkbox"> Yogur natural (4 unidades)</li>
+                                <li><input type="checkbox"> Mantequilla de almendras (1 tarro)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Recetas Fáciles para tu Meal Prep</h2>
+                <p>Estas recetas son perfectas para principiantes y se conservan bien durante varios días:</p>
+                
+                <div class="featured-recipes">
+                    <div class="recipes-grid">
+                        <div class="recipe-card">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Ensalada de quinoa" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Ensalada de Quinoa con Pollo</h4>
+                                <div class="recipe-time">
+                                    <span><i class="far fa-clock"></i> 25 min</span>
+                                    <span><i class="fas fa-utensils"></i> 4 porciones</span>
+                                </div>
+                                <p>Cocina quinoa, mézclala con pollo a la plancha, pimientos, cebolla y un aderezo de limón. Perfecta para almuerzos.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="recipe-card">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Salmón al horno" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Salmón al Horno con Limón</h4>
+                                <div class="recipe-time">
+                                    <span><i class="far fa-clock"></i> 20 min</span>
+                                    <span><i class="fas fa-utensils"></i> 2 porciones</span>
+                                </div>
+                                <p>Marina salmón con limón, aceite de oliva y eneldo. Hornea a 180°C por 15 minutos. Acompaña con espárragos.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="recipe-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxIFSO7UdXwCCEdcj9dOsmyoQ_9iqGiScb8Q&s" alt="Guiso de lentejas" class="recipe-image">
+                            <div class="recipe-content">
+                                <h4>Guiso de Lentejas Express</h4>
+                                <div class="recipe-time">
+                                    <span><i class="far fa-clock"></i> 35 min</span>
+                                    <span><i class="fas fa-utensils"></i> 6 porciones</span>
+                                </div>
+                                <p>Sofríe cebolla, ajo y zanahoria. Añade lentejas, caldo y especias. Cocina hasta que estén tiernas. Ideal para congelar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="final-tips">
+                    <h2>Consejos Profesionales para un Meal Prep Exitoso</h2>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-temperature-low"></i>
+                            </div>
+                            <div>
+                                <h4>Enfría rápido</h4>
+                                <p>Deja que la comida se enfríe completamente antes de refrigerar para evitar la condensación y mantener la textura.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h4>Capas inteligentes</h4>
+                                <p>En ensaladas, coloca los aderezos en el fondo y las hojas verdes arriba para que no se marchiten.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-spa"></i>
+                            </div>
+                            <div>
+                                <h4>Variedad de texturas</h4>
+                                <p>Prepara algunos ingredientes crudos o ligeramente cocidos para añadir textura a las comidas recalentadas.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-icon">
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div>
+                                <h4>Invierte en buen almacenamiento</h4>
+                                <p>Recipientes de vidrio son mejores que plástico para microondas y no retienen olores ni colores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-utensil-spoon"></i> Reflexión Final</h3>
+                <p>El meal prep semanal no es una tendencia pasajera, sino una herramienta poderosa para tomar control de tu alimentación y tu tiempo. Como dice la chef y nutricionista Elena Vargas: "La preparación de comidas es el acto más amoroso que puedes hacer por tu futuro yo. Cada recipiente que preparas es una promesa de que te importas lo suficiente como para alimentarte bien, incluso en tus días más ocupados."</p>
+                
+                <p>Comienza con un plan simple, no busques la perfección. Incluso preparar solo los almuerzos de la semana ya marca una diferencia significativa. Con el tiempo, desarrollarás tu propio sistema, descubrirás tus recetas favoritas y notarás los beneficios no solo en tu salud, sino también en tu bolsillo y tu bienestar mental.</p>
+            </div>
+        </article>
+    </div>
+    
+    <footer class="magazine-footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3 class="footer-title">Suscríbete a Cocina Inteligente</h3>
+                <p>Recibe cada mes nuevas guías, recetas y consejos para simplificar tu vida en la cocina mientras comes más saludable.</p>
+                
+                <div class="newsletter">
+                    <h4>No te pierdas nuestras próximas ediciones</h4>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico">
+                        <button type="submit">Suscribirme</button>
+                    </div>
+                    <p><small>Prometemos no enviar spam. Puedes cancelar tu suscripción en cualquier momento.</small></p>
+                </div>
+                
+                <div class="copyright">
+                    <p>© 2023 Cocina Inteligente - Revista especializada en alimentación práctica y saludable</p>
+                    <p>Este contenido es educativo. Consulta a un profesional de la nutrición para recomendaciones personalizadas.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Interactividad para la lista de compras
+        document.addEventListener('DOMContentLoaded', function() {
+            // Marcar/desmarcar items de la lista de compras
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const label = this.parentElement;
+                    if (this.checked) {
+                        label.style.textDecoration = 'line-through';
+                        label.style.opacity = '0.6';
+                    } else {
+                        label.style.textDecoration = 'none';
+                        label.style.opacity = '1';
+                    }
+                });
+            });
+            
+            // Efecto de aparición para las tarjetas
+            const cards = document.querySelectorAll('.benefit-card, .recipe-card, .day-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+            
+            // Animación para los pasos
+            const steps = document.querySelectorAll('.step');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            steps.forEach(step => {
+                step.style.opacity = '0';
+                step.style.transform = 'translateX(-30px)';
+                step.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(step);
+            });
+            
+            // Efecto de suscripción
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                if (emailInput.value) {
+                    alert(`¡Gracias por suscribirte con ${emailInput.value}! Recibirás nuestro próximo número en tu correo.`);
+                    emailInput.value = '';
+                    
+                    // Efecto visual
+                    this.style.backgroundColor = 'rgba(46, 204, 113, 0.2)';
+                    setTimeout(() => {
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                }
+            });
+            
+            // Simular carga de imágenes
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.5s ease';
+                
+                // Simular carga progresiva
+                setTimeout(() => {
+                    img.style.opacity = '1';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué tan bien te alimentas?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #C8E6C9;
+            --secondary: #FF9800;
+            --secondary-light: #FFE0B2;
+            --accent: #2196F3;
+            --text: #333;
+            --light: #f9f9f9;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: 0;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+        }
+
+        .otter-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .otter-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: var(--shadow);
+            background-color: var(--primary-light);
+            padding: 5px;
+        }
+
+        .questions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .questions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .question-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 8px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .question-card:nth-child(2n) {
+            border-top-color: var(--secondary);
+        }
+
+        .question-card:nth-child(3n) {
+            border-top-color: var(--accent);
+        }
+
+        .question-number {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-bottom-right-radius: 10px;
+        }
+
+        .question-card:nth-child(2n) .question-number {
+            background-color: var(--secondary);
+        }
+
+        .question-card:nth-child(3n) .question-number {
+            background-color: var(--accent);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            font-weight: 600;
+            padding-left: 10px;
+            padding-top: 10px;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 20%;
+            padding: 10px 5px;
+            border-radius: 10px;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+            background-color: #f5f5f5;
+        }
+
+        .option.selected {
+            background-color: var(--primary-light);
+        }
+
+        .option-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .option-text {
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .results-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .results-container h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: conic-gradient(var(--primary) 0% var(--score-percent), #eee var(--score-percent) 100%);
+            position: relative;
+            margin: 0 auto 30px;
+        }
+
+        .score-circle-inner {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .interpretation {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--primary-light);
+            line-height: 1.8;
+        }
+
+        .recommendations {
+            text-align: left;
+            margin-top: 30px;
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .recommendations h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .recommendations ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .recommendations li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: center;
+        }
+
+        .recommendations li i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>¿Qué tan bien te alimentas?</h1>
+            <p class="subtitle">Descubre cómo tus hábitos alimenticios impactan en tu salud y bienestar. Responde estas preguntas para obtener una evaluación personalizada.</p>
+            <div class="otter-container">
+                <img src="C:\Users\user\Desktop\SEGUNDO PARCIAL\Nutria.pgj.jpg" alt="Nutria saludable" class="otter-img">
+            </div>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="questions-container" id="questions-container">
+            <!-- Las preguntas se generarán con JavaScript -->
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-primary" id="calculate-btn">
+                <i class="fas fa-chart-bar"></i> Ver mi resultado
+            </button>
+            <button class="btn btn-secondary" id="reset-btn">
+                <i class="fas fa-redo"></i> Reiniciar respuestas
+            </button>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <h2>Tu Resultado de Alimentación</h2>
+            
+            <div class="score-display">
+                <div class="score-circle">
+                    <div class="score-circle-inner">
+                        <span id="final-score">0</span>/100
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interpretation" id="interpretation">
+                <!-- La interpretación se llenará con JavaScript -->
+            </div>
+            
+            <div class="recommendations">
+                <h3><i class="fas fa-heartbeat"></i> Recomendaciones para mejorar tu alimentación</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Consulta con un nutricionista para un plan personalizado</li>
+                    <li><i class="fas fa-check-circle"></i> Incorpora más frutas y verduras en tu dieta diaria</li>
+                    <li><i class="fas fa-check-circle"></i> Mantén una hidratación adecuada (al menos 2 litros de agua al día)</li>
+                    <li><i class="fas fa-check-circle"></i> Planifica tus comidas con anticipación para evitar decisiones impulsivas</li>
+                    <li><i class="fas fa-check-circle"></i> Escucha las señales de hambre y saciedad de tu cuerpo</li>
+                    <li><i class="fas fa-check-circle"></i> Reduce el consumo de alimentos ultraprocesados y azúcares añadidos</li>
+                </ul>
+            </div>
+            
+            <div class="buttons" style="margin-top: 30px;">
+                <button class="btn btn-primary" id="share-btn">
+                    <i class="fas fa-share-alt"></i> Compartir resultado
+                </button>
+                <button class="btn btn-secondary" id="advice-btn">
+                    <i class="fas fa-user-md"></i> Solicitar asesoría nutricional
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 Evaluación de Hábitos Alimenticios | Este cuestionario es informativo y no sustituye la opinión de un profesional de la salud.</p>
+            <p><i class="fas fa-heart" style="color: #e74c3c;"></i> Cuida tu alimentación, cuida tu vida</p>
+        </footer>
+    </div>
+
+    <script>
+        // Preguntas y opciones
+        const questions = [
+            "¿Estás satisfecho(a) con tu forma actual de alimentarte?",
+            "¿Sientes cansancio, malestar digestivo o cambios de ánimo con frecuencia?",
+            "¿Has intentado mejorar tu alimentación por tu cuenta sin lograr resultados duraderos?",
+            "¿Crees que tu alimentación influye directamente en tu salud y calidad de vida?",
+            "¿Conoces realmente lo que tu cuerpo necesita para funcionar mejor?",
+            "¿Te preocupa desarrollar problemas de salud relacionados con la alimentación en el futuro?",
+            "¿Te gustaría tener un plan de alimentación adaptado a tus gustos y rutina diaria?",
+            "¿Consideras que el acompañamiento profesional facilitaría alcanzar tus objetivos?",
+            "¿Qué cambiaría en tu vida si mejoraras tu alimentación y bienestar?",
+            "¿Estarías dispuesto(a) a dar el primer paso con asesoría nutricional?"
+        ];
+
+        // Opciones de respuesta para cada pregunta
+        const options = [
+            ["Muy insatisfecho", "Insatisfecho", "Neutral", "Satisfecho", "Muy satisfecho"],
+            ["Siempre", "Frecuentemente", "Ocasionalmente", "Raramente", "Nunca"],
+            ["Sí, muchas veces", "Sí, varias veces", "Alguna vez", "Pocas veces", "No he intentado"],
+            ["No influye", "Influye poco", "Neutral", "Influye bastante", "Influye totalmente"],
+            ["No sé nada", "Sé poco", "Sé algo", "Sé bastante", "Lo sé muy bien"],
+            ["No me preocupa", "Me preocupa poco", "Me preocupa algo", "Me preocupa bastante", "Me preocupa mucho"],
+            ["No me interesa", "Poco interesado", "Neutral", "Interesado", "Muy interesado"],
+            ["No lo creo", "Probablemente no", "No estoy seguro", "Probablemente sí", "Definitivamente sí"],
+            ["Nada cambiaría", "Poco cambio", "Cambio moderado", "Cambio significativo", "Cambio total"],
+            ["Definitivamente no", "Probablemente no", "No estoy seguro", "Probablemente sí", "Definitivamente sí"]
+        ];
+
+        // Puntuaciones para cada opción (de 0 a 4 puntos)
+        const scores = [
+            [0, 1, 2, 3, 4], // Pregunta 1
+            [0, 1, 2, 3, 4], // Pregunta 2 (invertida)
+            [0, 1, 2, 3, 4], // Pregunta 3
+            [0, 1, 2, 3, 4], // Pregunta 4
+            [0, 1, 2, 3, 4], // Pregunta 5
+            [0, 1, 2, 3, 4], // Pregunta 6
+            [0, 1, 2, 3, 4], // Pregunta 7
+            [0, 1, 2, 3, 4], // Pregunta 8
+            [0, 1, 2, 3, 4], // Pregunta 9
+            [0, 1, 2, 3, 4]  // Pregunta 10
+        ];
+
+        // Colores para las opciones
+        const optionColors = ["#e74c3c", "#e67e22", "#f1c40f", "#2ecc71", "#27ae60"];
+
+        // Estado de las respuestas
+        let userAnswers = new Array(questions.length).fill(-1);
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            setupEventListeners();
+        });
+
+        // Renderizar todas las preguntas
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                // Número de pregunta
+                const questionNumber = document.createElement('div');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = index + 1;
+                
+                // Texto de la pregunta
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.textContent = question;
+                
+                // Contenedor de opciones
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'options';
+                
+                // Crear opciones de respuesta
+                options[index].forEach((optionText, optionIndex) => {
+                    const option = document.createElement('div');
+                    option.className = 'option';
+                    option.dataset.questionIndex = index;
+                    option.dataset.optionIndex = optionIndex;
+                    
+                    // Círculo de opción
+                    const optionCircle = document.createElement('div');
+                    optionCircle.className = 'option-circle';
+                    optionCircle.style.backgroundColor = optionColors[optionIndex];
+                    optionCircle.textContent = optionIndex + 1;
+                    
+                    // Texto de opción
+                    const text = document.createElement('div');
+                    text.className = 'option-text';
+                    text.textContent = optionText;
+                    
+                    option.appendChild(optionCircle);
+                    option.appendChild(text);
+                    
+                    // Seleccionar opción al hacer clic
+                    option.addEventListener('click', () => selectOption(index, optionIndex));
+                    
+                    optionsContainer.appendChild(option);
+                });
+                
+                questionCard.appendChild(questionNumber);
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsContainer);
+                container.appendChild(questionCard);
+            });
+            
+            updateProgressBar();
+        }
+
+        // Seleccionar una opción
+        function selectOption(questionIndex, optionIndex) {
+            // Deseleccionar todas las opciones de esta pregunta
+            const questionOptions = document.querySelectorAll(`.option[data-question-index="${questionIndex}"]`);
+            questionOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Seleccionar la nueva opción
+            const selectedOption = document.querySelector(`.option[data-question-index="${questionIndex}"][data-option-index="${optionIndex}"]`);
+            selectedOption.classList.add('selected');
+            
+            // Guardar respuesta
+            userAnswers[questionIndex] = optionIndex;
+            
+            // Actualizar barra de progreso
+            updateProgressBar();
+        }
+
+        // Actualizar barra de progreso
+        function updateProgressBar() {
+            const answeredQuestions = userAnswers.filter(answer => answer !== -1).length;
+            const progressPercentage = (answeredQuestions / questions.length) * 100;
+            
+            document.getElementById('progress').style.width = `${progressPercentage}%`;
+        }
+
+        // Configurar event listeners
+        function setupEventListeners() {
+            // Botón para calcular resultado
+            document.getElementById('calculate-btn').addEventListener('click', calculateResult);
+            
+            // Botón para reiniciar
+            document.getElementById('reset-btn').addEventListener('click', resetAnswers);
+            
+            // Botón para compartir
+            document.getElementById('share-btn').addEventListener('click', shareResult);
+            
+            // Botón para solicitar asesoría
+            document.getElementById('advice-btn').addEventListener('click', requestAdvice);
+        }
+
+        // Calcular resultado
+        function calculateResult() {
+            // Verificar si todas las preguntas están respondidas
+            const unansweredQuestions = userAnswers.filter(answer => answer === -1).length;
+            
+            if (unansweredQuestions > 0) {
+                alert(`Por favor, responde todas las preguntas. Te faltan ${unansweredQuestions} preguntas por responder.`);
+                return;
+            }
+            
+            // Calcular puntuación total
+            let totalScore = 0;
+            userAnswers.forEach((answer, index) => {
+                totalScore += scores[index][answer];
+            });
+            
+            // Convertir a escala de 0-100
+            const maxScore = questions.length * 4;
+            const finalScore = Math.round((totalScore / maxScore) * 100);
+            
+            // Mostrar resultado
+            displayResult(finalScore);
+        }
+
+        // Mostrar resultado
+        function displayResult(score) {
+            // Actualizar puntuación
+            document.getElementById('final-score').textContent = score;
+            
+            // Actualizar círculo de puntuación
+            const scoreCircle = document.querySelector('.score-circle');
+            scoreCircle.style.setProperty('--score-percent', `${score}%`);
+            
+            // Determinar interpretación
+            let interpretation = "";
+            let interpretationColor = "";
+            
+            if (score >= 80) {
+                interpretation = "¡Excelente! Tienes una muy buena conciencia sobre tu alimentación y hábitos saludables. Sigue manteniendo este enfoque positivo hacia tu bienestar nutricional.";
+                interpretationColor = "#27ae60";
+            } else if (score >= 60) {
+                interpretation = "Buen trabajo. Tienes una base sólida de conocimiento sobre alimentación saludable, pero hay áreas donde podrías mejorar. Pequeños cambios pueden hacer una gran diferencia en tu bienestar.";
+                interpretationColor = "#2ecc71";
+            } else if (score >= 40) {
+                interpretation = "Hay oportunidad de mejora. Reconoces la importancia de una buena alimentación pero podrías beneficiarte de más información y apoyo para implementar cambios duraderos en tus hábitos.";
+                interpretationColor = "#f39c12";
+            } else {
+                interpretation = "Es momento de tomar acción. Tu puntuación indica que podrías beneficiarte significativamente de mejorar tus hábitos alimenticios. Considera buscar orientación profesional para comenzar un camino hacia una alimentación más saludable.";
+                interpretationColor = "#e74c3c";
+            }
+            
+            // Actualizar interpretación
+            const interpretationElement = document.getElementById('interpretation');
+            interpretationElement.textContent = interpretation;
+            interpretationElement.style.backgroundColor = `${interpretationColor}20`; // Color con transparencia
+            interpretationElement.style.borderLeft = `5px solid ${interpretationColor}`;
+            
+            // Mostrar contenedor de resultados
+            document.getElementById('results-container').style.display = 'block';
+            
+            // Desplazarse a los resultados
+            document.getElementById('results-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reiniciar respuestas
+        function resetAnswers() {
+            userAnswers = new Array(questions.length).fill(-1);
+            
+            // Deseleccionar todas las opciones
+            document.querySelectorAll('.option.selected').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Ocultar resultados
+            document.getElementById('results-container').style.display = 'none';
+            
+            // Actualizar barra de progreso
+            updateProgressBar();
+            
+            // Desplazarse hacia arriba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Compartir resultado
+        function shareResult() {
+            const score = document.getElementById('final-score').textContent;
+            const text = `Acabo de completar el cuestionario "¿Qué tan bien te alimentas?" y obtuve una puntuación de ${score}/100. ¡Descubre tu puntuación!`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Mi resultado de alimentación',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                // Copiar al portapapeles como alternativa
+                navigator.clipboard.writeText(text + " " + window.location.href);
+                alert("Resultado copiado al portapapeles. ¡Compártelo donde quieras!");
+            }
+        }
+
+        // Solicitar asesoría
+        function requestAdvice() {
+            alert("¡Excelente decisión! Serás redirigido a un formulario para solicitar asesoría nutricional personalizada con un profesional calificado.");
+            // En una implementación real, aquí redirigiríamos a un formulario de contacto
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriNews - Últimas Noticias de Nutrición</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --butter: #FFEAA7;
+            --cherry: #E84342;
+            --olive: #6D8B74;
+            --oat: #F5F1DA;
+            --dark-color: #2D3436;
+            --light-color: #F9F9F9;
+            --gray-color: #636E72;
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(45, 52, 54, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo i {
+            color: var(--olive);
+            font-size: 2.2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.9rem;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--cherry);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--cherry);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a:hover {
+            color: var(--cherry);
+        }
+        
+        .active {
+            color: var(--cherry);
+        }
+        
+        .active::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--olive);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(109, 139, 116, 0.85), rgba(109, 139, 116, 0.9)), url('https://images.unsplash.com/photo-1490818387583-1baba5e638af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1032&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 90px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 35px;
+            line-height: 1.7;
+        }
+        
+        .search-box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 18px 20px;
+            font-size: 1.1rem;
+            border-radius: 8px 0 0 8px;
+        }
+        
+        .search-box button {
+            background: var(--cherry);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 30px;
+            height: 55px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .search-box button:hover {
+            background: #d63031;
+        }
+        
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        
+        .filter-btn {
+            background: var(--oat);
+            border: 2px solid var(--oat);
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--dark-color);
+            font-size: 1rem;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--olive);
+            color: var(--olive);
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: var(--olive);
+            color: white;
+            border-color: var(--olive);
+        }
+        
+        /* Noticias */
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 35px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--cherry);
+            border-radius: 2px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: transform 0.4s, box-shadow 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .news-img {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s;
+        }
+        
+        .news-card:hover .news-img {
+            transform: scale(1.05);
+        }
+        
+        .news-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-category {
+            display: inline-block;
+            background: var(--butter);
+            color: var(--dark-color);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-research {
+            background-color: rgba(232, 67, 66, 0.15);
+            color: var(--cherry);
+        }
+        
+        .category-article {
+            background-color: rgba(109, 139, 116, 0.15);
+            color: var(--olive);
+        }
+        
+        .category-news {
+            background-color: rgba(255, 234, 167, 0.5);
+            color: #e17055;
+        }
+        
+        .news-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+        
+        .news-excerpt {
+            color: var(--gray-color);
+            margin-bottom: 22px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+        
+        .news-details {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .news-details i {
+            margin-right: 6px;
+            color: var(--olive);
+        }
+        
+        .read-more {
+            display: inline-block;
+            background: var(--olive);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        
+        .read-more:hover {
+            background: #5a7760;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+        }
+        
+        .news-meta i {
+            margin-right: 6px;
+            color: var(--olive);
+        }
+        
+        /* Modal para artículos */
+        .article-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 40px auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 30px 40px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .modal-body {
+            padding: 30px 40px 40px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+            line-height: 1.3;
+        }
+        
+        .modal-category {
+            display: inline-block;
+            background: var(--butter);
+            color: var(--dark-color);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .modal-meta {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+            color: var(--gray-color);
+        }
+        
+        .modal-meta i {
+            color: var(--olive);
+            margin-right: 8px;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .article-content h3 {
+            font-size: 1.6rem;
+            margin: 25px 0 15px;
+            color: var(--olive);
+        }
+        
+        .article-content p {
+            margin-bottom: 18px;
+            line-height: 1.8;
+            color: var(--dark-color);
+        }
+        
+        .article-content ul {
+            margin-bottom: 20px;
+            padding-left: 25px;
+        }
+        
+        .article-content li {
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: var(--cherry);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        
+        .close-modal:hover {
+            background: #d63031;
+        }
+        
+        /* Destacado */
+        .featured-article {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 60px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .featured-img {
+            height: 100%;
+            min-height: 380px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .featured-content {
+            padding: 45px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .featured-content .news-category {
+            font-size: 1rem;
+            margin-bottom: 25px;
+        }
+        
+        .featured-content .news-title {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+        
+        .featured-content .news-excerpt {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--olive) 0%, #5a7760 100%);
+            color: white;
+            padding: 70px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .newsletter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        .newsletter h3 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter p {
+            max-width: 650px;
+            margin: 0 auto 35px;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+        
+        .newsletter-form {
+            max-width: 550px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .newsletter-form button {
+            background: var(--cherry);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .newsletter-form button:hover {
+            background: #d63031;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 25px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--cherry);
+            border-radius: 2px;
+        }
+        
+        .footer-column p {
+            color: #b2bec3;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 14px;
+        }
+        
+        .footer-column ul li a {
+            color: #b2bec3;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--butter);
+            transform: translateX(5px);
+        }
+        
+        .footer-column ul li a i {
+            font-size: 0.9rem;
+            color: var(--olive);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--cherry);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            color: #b2bec3;
+            font-size: 0.95rem;
+        }
+        
+        /* Botón de volver arriba */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--cherry);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #d63031;
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .featured-article {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-img {
+                min-height: 300px;
+            }
+            
+            .featured-content {
+                padding: 35px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form button {
+                padding: 18px;
+            }
+            
+            .newsletter {
+                padding: 50px 0;
+            }
+            
+            .newsletter h3 {
+                font-size: 2rem;
+            }
+            
+            .filters {
+                gap: 12px;
+            }
+            
+            .filter-btn {
+                padding: 10px 22px;
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 650px) {
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 15px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding-top: 15px;
+                border-top: 1px solid rgba(0,0,0,0.1);
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                padding: 0 15px;
+            }
+            
+            .search-box {
+                margin: 0 15px;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .featured-content .news-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                gap: 40px;
+            }
+            
+            .modal-content {
+                margin: 20px auto;
+            }
+            
+            .modal-header, .modal-body {
+                padding: 20px 25px;
+            }
+            
+            .modal-title {
+                font-size: 1.7rem;
+            }
+            
+            .article-image {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.9rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                background: transparent;
+                box-shadow: none;
+            }
+            
+            .search-box input {
+                border-radius: 8px;
+                margin-bottom: 10px;
+                padding: 15px;
+            }
+            
+            .search-box button {
+                width: 100%;
+                justify-content: center;
+                height: 50px;
+                border-radius: 8px;
+            }
+            
+            .featured-content {
+                padding: 25px;
+            }
+            
+            .news-card {
+                border-radius: 10px;
+            }
+            
+            .modal-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-carrot"></i>
+                <h1>Nutri<span>News</span></h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Inicio</a></li>
+                    <li><a href="#">Noticias</a></li>
+                    <li><a href="#">Artículos</a></li>
+                    <li><a href="#">Investigaciones</a></li>
+                    <li><a href="#">Nutricionistas</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Últimas Noticias de Nutrición</h2>
+            <p>Mantente actualizado con las investigaciones más recientes, artículos científicos y novedades en el campo de la nutrición y dietética.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Buscar artículos sobre nutrición, dietas, investigaciones...">
+                <button><i class="fas fa-search"></i> Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todo</button>
+            <button class="filter-btn" data-filter="news">Noticias</button>
+            <button class="filter-btn" data-filter="article">Artículos</button>
+            <button class="filter-btn" data-filter="research">Investigaciones</button>
+            <button class="filter-btn" data-filter="diet">Dietas</button>
+            <button class="filter-btn" data-filter="supplements">Suplementos</button>
+        </div>
+
+        <!-- Artículo Destacado -->
+        <section class="featured-article">
+            <div class="featured-img" style="background-image: url('https://nutresalut.com/wp-content/uploads/2020/01/Crononutricion-pexels.jpg');"></div>
+            <div class="featured-content">
+                <span class="news-category category-research">Investigación Destacada</span>
+                <h2 class="news-title">Nuevo estudio revela el impacto de los horarios de alimentación en el metabolismo</h2>
+                <p class="news-excerpt">Una investigación reciente publicada en "Cell Metabolism" muestra cómo el momento de las comidas afecta la regulación del peso corporal y la salud metabólica, independientemente de la ingesta calórica total. Los resultados sugieren que comer en ventanas de tiempo más cortas podría tener beneficios significativos.</p>
+                <div class="news-meta">
+                    <span><i class="far fa-calendar"></i> 15 de Octubre, 2023</span>
+                    <span><i class="far fa-clock"></i> Lectura: 6 min</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Últimas Noticias -->
+        <h2 class="section-title">Últimas Publicaciones</h2>
+        <div class="news-grid">
+            <!-- Noticia 1 -->
+            <div class="news-card" data-category="research" data-article="1">
+                <div class="news-img" style="background-image: url('https://newsnetwork.mayoclinic.org/n7-mcnn/fe89cae52173adce/uploads/sites/5/2024/09/16x9-GUT-MICROBIOME-1024x576.png');"></div>
+                <div class="news-content">
+                    <span class="news-category category-research">Investigación</span>
+                    <h3 class="news-title">Microbioma intestinal y su relación con la obesidad</h3>
+                    <p class="news-excerpt">Nuevos hallazgos sobre cómo la diversidad bacteriana intestinal influye en el manejo del peso y el metabolismo energético.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Dr. Ana López</span>
+                        <span><i class="far fa-calendar"></i> 12 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 8 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+
+            <!-- Noticia 2 -->
+            <div class="news-card" data-category="article" data-article="2">
+                <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-_0KRZ8EgF9HdzbJf-fCS-MUaB3BJYqDhtw&s');"></div>
+                <div class="news-content">
+                    <span class="news-category category-article">Artículo</span>
+                    <h3 class="news-title">Dieta mediterránea: beneficios más allá del corazón</h3>
+                    <p class="news-excerpt">Análisis de los efectos neuroprotectores y antiinflamatorios de la dieta mediterránea según estudios recientes.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Nut. Carlos Méndez</span>
+                        <span><i class="far fa-calendar"></i> 10 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 7 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+
+            <!-- Noticia 3 -->
+            <div class="news-card" data-category="news" data-article="3">
+                <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOZAfetPcRDZr5p3d5gbXNw7ZlAc5uQ7fnEA&s');"></div>
+                <div class="news-content">
+                    <span class="news-category category-news">Noticia</span>
+                    <h3 class="news-title">Nuevas guías alimentarias para población infantil</h3>
+                    <p class="news-excerpt">La OMS actualiza sus recomendaciones nutricionales para niños con énfasis en la reducción de azúcares añadidos.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Redacción NutriNews</span>
+                        <span><i class="far fa-calendar"></i> 8 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 5 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+
+            <!-- Noticia 4 -->
+            <div class="news-card" data-category="supplements" data-article="4">
+                <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSB1zG0OPBkFeEZJfftJdCyw91AyvifADtJ0Q&s');"></div>
+                <div class="news-content">
+                    <span class="news-category category-article">Artículo</span>
+                    <h3 class="news-title">Evidencia actual sobre suplementos de vitamina D</h3>
+                    <p class="news-excerpt">Revisión sistemática de los beneficios y riesgos de la suplementación con vitamina D en diferentes poblaciones.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Dra. Marta Rodríguez</span>
+                        <span><i class="far fa-calendar"></i> 5 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 9 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+
+            <!-- Noticia 5 -->
+            <div class="news-card" data-category="diet" data-article="5">
+                <div class="news-img" style="background-image: url('https://www.eatiqbar.com/cdn/shop/articles/buddha-bowl-dish-with-vegetables-legumes-top-view.jpg?v=1702567151&width=1500');"></div>
+                <div class="news-content">
+                    <span class="news-category category-research">Investigación</span>
+                    <h3 class="news-title">Dietas basadas en plantas y salud cardiovascular</h3>
+                    <p class="news-excerpt">Meta-análisis de 15 estudios confirma los beneficios de las dietas vegetarianas y veganas en la salud del corazón.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Dr. Javier Torres</span>
+                        <span><i class="far fa-calendar"></i> 3 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 10 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+
+            <!-- Noticia 6 -->
+            <div class="news-card" data-category="news" data-article="6">
+                <div class="news-img" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuvUYIjBZicPd3QNNdUmIxkc2J6AhYwGUmUQ&s');"></div>
+                <div class="news-content">
+                    <span class="news-category category-news">Noticia</span>
+                    <h3 class="news-title">Congreso Internacional de Nutrición 2023: Lo más destacado</h3>
+                    <p class="news-excerpt">Resumen de las presentaciones más relevantes del principal evento de nutrición celebrado este mes.</p>
+                    <div class="news-details">
+                        <span><i class="fas fa-user-md"></i> Redacción NutriNews</span>
+                        <span><i class="far fa-calendar"></i> 1 Oct, 2023</span>
+                        <span><i class="far fa-clock"></i> Lectura: 6 min</span>
+                    </div>
+                    <a class="read-more">Leer artículo completo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <section class="newsletter">
+            <div class="container">
+                <h3>Suscríbete a nuestro boletín</h3>
+                <p>Recibe semanalmente las últimas noticias, investigaciones y artículos sobre nutrición directamente en tu correo. Sin spam, solo contenido de calidad.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Tu correo electrónico" required>
+                    <button type="submit">Suscribirse</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>NutriNews</h4>
+                    <p>Portal especializado en las últimas noticias, artículos e investigaciones del campo de la nutrición y dietética. Información científica y actualizada para profesionales y entusiastas.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Noticias</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Artículos Científicos</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Investigaciones</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Dietas Especializadas</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Suplementación</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nutrición Clínica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Enlaces útiles</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Revistas Científicas</a></li>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Sociedades de Nutrición</a></li>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Eventos y Congresos</a></li>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Formación para Profesionales</a></li>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Glosario de Términos</a></li>
+                        <li><a href="#"><i class="fas fa-external-link-alt"></i> Preguntas Frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Nutrición 123, Ciudad Salud</p>
+                    <p><i class="fas fa-phone"></i> +34 912 345 678</p>
+                    <p><i class="fas fa-envelope"></i> info@nutrinews.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 - 18:00</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NutriNews. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: var(--cherry);"></i> para la comunidad de nutrición</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón para volver arriba -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Modal para artículos -->
+    <div class="article-modal" id="articleModal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal"><i class="fas fa-times"></i></div>
+            <div class="modal-header">
+                <span class="modal-category" id="modalCategory">Investigación</span>
+                <h2 class="modal-title" id="modalTitle">Microbioma intestinal y su relación con la obesidad</h2>
+                <div class="modal-meta">
+                    <span><i class="fas fa-user-md"></i> <span id="modalAuthor">Dr. Ana López</span></span>
+                    <span><i class="far fa-calendar"></i> <span id="modalDate">12 de Octubre, 2023</span></span>
+                    <span><i class="far fa-clock"></i> <span id="modalTime">Lectura: 8 min</span></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="article-image" id="modalImage"></div>
+                <div class="article-content" id="modalContent">
+                    <!-- El contenido se llenará con JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de artículos completos
+        const articles = {
+            1: {
+                title: "Microbioma intestinal y su relación con la obesidad",
+                category: "Investigación",
+                categoryClass: "category-research",
+                author: "Dr. Ana López",
+                date: "12 de Octubre, 2023",
+                time: "Lectura: 8 min",
+                image: "https://www.xeviverdaguer.com/wp-content/uploads/2022/11/la-microbiota-2.jpg",
+                content: `
+                    <p>Un estudio revolucionario publicado en la revista <strong>Nature Microbiology</strong> ha revelado nuevas conexiones entre la composición del microbioma intestinal y el desarrollo de la obesidad. La investigación, realizada durante 5 años con una cohorte de más de 1,200 participantes, muestra cómo ciertas bacterias intestinales pueden influir en el metabolismo energético y la acumulación de grasa.</p>
+                    
+                    <h3>Hallazgos principales</h3>
+                    <p>Los investigadores identificaron tres cepas bacterianas específicas (<em>Bacteroides uniformis</em>, <em>Akkermansia muciniphila</em> y <em>Faecalibacterium prausnitzii</em>) que se encuentran significativamente reducidas en individuos con obesidad. Estas bacterias parecen desempeñar un papel crucial en:</p>
+                    <ul>
+                        <li>La regulación de la absorción de nutrientes</li>
+                        <li>La producción de ácidos grasos de cadena corta (AGCC)</li>
+                        <li>La modulación de la inflamación sistémica</li>
+                        <li>La sensibilidad a la insulina</li>
+                    </ul>
+                    
+                    <h3>Mecanismos de acción</h3>
+                    <p>Según el estudio, las bacterias beneficiosas producen butirato, un AGCC que fortalece la barrera intestinal y reduce la translocación bacteriana. Esto disminuye la inflamación de bajo grado asociada con la obesidad y mejora la señalización de la leptina, hormona responsable de la saciedad.</p>
+                    
+                    <p>Además, se observó que estas bacterias modulan la expresión de genes relacionados con el metabolismo lipídico en el tejido adiposo, promoviendo la oxidación de grasas en lugar de su almacenamiento.</p>
+                    
+                    <h3>Implicaciones clínicas</h3>
+                    <p>Estos hallazgos abren nuevas posibilidades para el tratamiento de la obesidad, incluyendo:</p>
+                    <ul>
+                        <li>Desarrollo de probióticos específicos</li>
+                        <li>Trasplantes de microbiota fecal dirigidos</li>
+                        <li>Dietas personalizadas basadas en perfiles bacterianos</li>
+                        <li>Biomarcadores para predecir la respuesta a intervenciones dietéticas</li>
+                    </ul>
+                    
+                    <p>La investigación continúa para determinar si la modulación del microbioma puede ofrecer soluciones sostenibles para el manejo del peso a largo plazo.</p>
+                `
+            },
+            2: {
+                title: "Dieta mediterránea: beneficios más allá del corazón",
+                category: "Artículo",
+                categoryClass: "category-article",
+                author: "Nut. Carlos Méndez",
+                date: "10 de Octubre, 2023",
+                time: "Lectura: 7 min",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                content: `
+                    <p>La dieta mediterránea, reconocida por sus beneficios cardiovasculares, demuestra en estudios recientes tener efectos positivos en múltiples sistemas del organismo, incluyendo el sistema nervioso central y la función inmunológica.</p>
+                    
+                    <h3>Neuroprotección y salud cerebral</h3>
+                    <p>Un estudio publicado en <strong>Neurology</strong> siguió a más de 6,000 adultos mayores durante 10 años. Los participantes que adhirieron estrictamente a la dieta mediterránea mostraron:</p>
+                    <ul>
+                        <li>40% menor riesgo de desarrollar enfermedad de Alzheimer</li>
+                        <li>30% menor tasa de deterioro cognitivo</li>
+                        <li>Mejor memoria episódica y velocidad de procesamiento</li>
+                        <li>Mayor volumen de materia gris en regiones cerebrales clave</li>
+                    </ul>
+                    
+                    <p>Los polifenoles presentes en el aceite de oliva virgen extra, frutos rojos y nueces parecen reducir la neuroinflamación y el estrés oxidativo, principales factores en el desarrollo de enfermedades neurodegenerativas.</p>
+                    
+                    <h3>Modulación del sistema inmunológico</h3>
+                    <p>La dieta mediterránea ejerce efectos antiinflamatorios sistémicos a través de varios mecanismos:</p>
+                    <ul>
+                        <li>Alto contenido de ácidos grasos omega-3 (pescado azul, nueces)</li>
+                        <li>Fibra prebiótica que alimenta bacterias productoras de AGCC</li>
+                        <li>Antioxidantes que neutralizan radicales libres</li>
+                        <li>Equilibrio en la proporción omega-6/omega-3</li>
+                    </ul>
+                    
+                    <p>Estos factores contribuyen a reducir los marcadores inflamatorios como la proteína C reactiva (PCR) y la interleucina-6, asociados con enfermedades crónicas.</p>
+                    
+                    <h3>Microbioma intestinal</h3>
+                    <p>La dieta mediterránea promueve una microbiota diversa y equilibrada, rica en bacterias productoras de butirato. Esta diversidad bacteriana se correlaciona con:</p>
+                    <ul>
+                        <li>Mejor salud metabólica</li>
+                        <li>Mayor producción de neurotransmisores (serotonina, GABA)</li>
+                        <li>Regulación del eje intestino-cerebro</li>
+                        <li>Prevención de enfermedades autoinmunes</li>
+                    </ul>
+                    
+                    <h3>Recomendaciones prácticas</h3>
+                    <p>Para adoptar la dieta mediterránea en tu vida diaria:</p>
+                    <ol>
+                        <li>Usa aceite de oliva virgen extra como grasa principal</li>
+                        <li>Consume al menos 3 porciones de vegetales y 2 de fruta al día</li>
+                        <li>Incluye legumbres 3-4 veces por semana</li>
+                        <li>Prefiere pescado sobre carne roja</li>
+                        <li>Incorpora frutos secos y semillas diariamente</li>
+                        <li>Disfruta de las comidas en compañía y con tranquilidad</li>
+                    </ol>
+                `
+            },
+            3: {
+                title: "Nuevas guías alimentarias para población infantil",
+                category: "Noticia",
+                categoryClass: "category-news",
+                author: "Redacción NutriNews",
+                date: "8 de Octubre, 2023",
+                time: "Lectura: 5 min",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnwDM-GS1CatEYQ9754RD0lfqFOxvKIY9Arg&s",
+                content: `
+                    <p>La Organización Mundial de la Salud (OMS) ha publicado una actualización de sus <strong>Guías Alimentarias para Niños y Adolescentes</strong>, con especial énfasis en la reducción del consumo de azúcares añadidos y alimentos ultraprocesados.</p>
+                    
+                    <h3>Cambios principales en las recomendaciones</h3>
+                    <p>Las nuevas directrices representan un cambio significativo respecto a versiones anteriores:</p>
+                    <ul>
+                        <li><strong>Azúcares añadidos:</strong> Reducción del límite máximo del 10% al 5% de la ingesta calórica diaria</li>
+                        <li><strong>Alimentos ultraprocesados:</strong> Recomendación de evitar completamente para menores de 2 años</li>
+                        <li><strong>Fibra:</strong> Aumento de la ingesta mínima recomendada a 20-25g diarios según edad</li>
+                        <li><strong>Sal:</strong> Reducción adicional del 15% en los límites máximos</li>
+                        <li><strong>Proteínas vegetales:</strong> Mayor énfasis en fuentes vegetales sobre animales</li>
+                    </ul>
+                    
+                    <h3>Justificación basada en evidencia</h3>
+                    <p>Estos cambios se fundamentan en evidencia científica reciente que muestra:</p>
+                    <ul>
+                        <li>El consumo temprano de azúcares predispone a preferencias dulces de por vida</li>
+                        <li>Los aditivos en alimentos ultraprocesados afectan el desarrollo neurológico</li>
+                        <li>La exposición temprana a sabores diversos predice mejor diversidad dietética en la edad adulta</li>
+                        <li>Los patrones alimentarios en la infancia establecen el riesgo de enfermedades crónicas futuras</li>
+                    </ul>
+                    
+                    <h3>Recomendaciones por grupos de edad</h3>
+                    
+                    <h4>Lactantes (0-2 años):</h4>
+                    <ul>
+                        <li>Lactancia materna exclusiva hasta los 6 meses</li>
+                        <li>Introducción de alimentos complementarios ricos en hierro a partir de los 6 meses</li>
+                        <li>Evitar completamente azúcares añadidos y edulcorantes</li>
+                        <li>No ofrecer jugos de fruta, preferir fruta entera</li>
+                    </ul>
+                    
+                    <h4>Preescolares (2-5 años):</h4>
+                    <ul>
+                        <li>Al menos 5 porciones de frutas y vegetales diarias</li>
+                        <li>Limitar snacks procesados a máximo 1 por día</li>
+                        <li>Establecer horarios regulares de comida (3 principales + 2 snacks)</li>
+                        <li>Involucrar a los niños en la preparación de alimentos</li>
+                    </ul>
+                    
+                    <h4>Escolares y adolescentes (6-18 años):</h4>
+                    <ul>
+                        <li>Educación nutricional obligatoria en escuelas</li>
+                        <li>Regulación de la publicidad de alimentos no saludables dirigida a niños</li>
+                        <li>Acceso garantizado a agua potable en todas las instituciones educativas</li>
+                        <li>Políticas para mejorar los menús escolares</li>
+                    </ul>
+                    
+                    <h3>Implicaciones para políticas públicas</h3>
+                    <p>La OMS hace un llamado a los gobiernos para implementar políticas que apoyen estas recomendaciones, incluyendo:</p>
+                    <ul>
+                        <li>Etiquetado frontal de advertencia en alimentos no saludables</li>
+                        <li>Impuestos a bebidas azucaradas y snacks altos en grasa, azúcar y sal</li>
+                        <li>Subsidios para frutas, vegetales y alimentos básicos saludables</li>
+                        <li>Regulación de marketing dirigido a niños</li>
+                        <li>Programas de educación nutricional comunitaria</li>
+                    </ul>
+                    
+                    <p>Estas guías representan un paso importante hacia la prevención de la epidemia de obesidad infantil y el establecimiento de hábitos alimentarios saludables desde la primera infancia.</p>
+                `
+            },
+            4: {
+                title: "Evidencia actual sobre suplementos de vitamina D",
+                category: "Artículo",
+                categoryClass: "category-article",
+                author: "Dra. Marta Rodríguez",
+                date: "5 de Octubre, 2023",
+                time: "Lectura: 9 min",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv4U7ASoay2Frlwtx-QIwY-nBgYrdv9nXQPg&s",
+                content: `
+                    <p>La vitamina D, conocida tradicionalmente por su papel en la salud ósea, ha ganado atención en los últimos años por sus posibles efectos en múltiples sistemas del organismo. Sin embargo, la evidencia sobre la suplementación es mixta y requiere un análisis cuidadoso.</p>
+                    
+                    <h3>Estado actual de la deficiencia</h3>
+                    <p>Estudios epidemiológicos muestran que la deficiencia de vitamina D afecta aproximadamente al 40% de la población mundial, con tasas más altas en:</p>
+                    <ul>
+                        <li>Personas de edad avanzada</li>
+                        <li>Individuos con piel oscura</li>
+                        <li>Poblaciones en latitudes norteñas</li>
+                        <li>Personas con exposición solar limitada</li>
+                        <li>Obesidad (la vitamina D se secuestra en el tejido adiposo)</li>
+                    </ul>
+                    
+                    <h3>Evidencia por condiciones de salud</h3>
+                    
+                    <h4>Salud ósea (Evidencia sólida):</h4>
+                    <ul>
+                        <li>La suplementación reduce fracturas en adultos mayores</li>
+                        <li>Mejora la densidad mineral ósea</li>
+                        <li>Esencial para la absorción de calcio</li>
+                        <li>Recomendada en osteoporosis y osteopenia</li>
+                    </ul>
+                    
+                    <h4>Salud inmunológica (Evidencia moderada):</h4>
+                    <ul>
+                        <li>Reduce riesgo de infecciones respiratorias agudas</li>
+                        <li>Modula respuesta autoinmune</li>
+                        <li>Posible efecto protector en enfermedades autoinmunes</li>
+                        <li>Evidencia mixta en relación con COVID-19</li>
+                    </ul>
+                    
+                    <h4>Salud cardiovascular (Evidencia limitada):</h4>
+                    <ul>
+                        <li>Asociación observacional con menor riesgo cardiovascular</li>
+                        <li>Ensayos clínicos no muestran beneficio consistente</li>
+                        <li>Posible efecto en presión arterial</li>
+                        <li>Necesidad de más investigación</li>
+                    </ul>
+                    
+                    <h4>Cáncer (Evidencia preliminar):</h4>
+                    <ul>
+                        <li>Asociación con menor riesgo de cáncer colorrectal</li>
+                        <li>Resultados inconsistentes para otros cánceres</li>
+                        <li>Estudios en curso sobre dosis óptimas para prevención</li>
+                    </ul>
+                    
+                    <h3>Dosis recomendadas y seguridad</h3>
+                    <p>Las recomendaciones actuales varían según organismo y población:</p>
+                    <ul>
+                        <li><strong>Instituto de Medicina (EE.UU.):</strong> 600-800 UI/día para adultos</li>
+                        <li><strong>Sociedad Endocrina:</strong> 1500-2000 UI/día para deficiencia</li>
+                        <li><strong>Límite superior seguro:</strong> 4000 UI/día para adultos</li>
+                        <li><strong>Intoxicación:</strong> Rara, generalmente con dosis >10,000 UI/día por meses</li>
+                    </ul>
+                    
+                    <h3>Recomendaciones prácticas</h3>
+                    <p>Basado en la evidencia actual:</p>
+                    <ol>
+                        <li><strong>Evaluar niveles séricos</strong> antes de suplementar</li>
+                        <li><strong>Objetivo terapéutico:</strong> 30-50 ng/mL de 25-hidroxivitamina D</li>
+                        <li><strong>Suplementar si deficiente</strong> (<20 ng/mL)</li>
+                        <li><strong>Considerar en insuficiencia</strong> (20-29 ng/mL) con factores de riesgo</li>
+                        <li><strong>Preferir vitamina D3</strong> sobre D2 (mayor potencia)</li>
+                        <li><strong>Tomar con alimentos grasos</strong> para mejor absorción</li>
+                        <li><strong>Monitorizar niveles</strong> cada 3-6 meses durante tratamiento</li>
+                        <li><strong>No exceder</strong> 4000 UI/día sin supervisión médica</li>
+                    </ol>
+                    
+                    <h3>Fuentes naturales</h3>
+                    <p>Además de la suplementación, es importante considerar fuentes naturales:</p>
+                    <ul>
+                        <li><strong>Exposición solar:</strong> 10-15 minutos al mediodía, 3-4 veces por semana</li>
+                        <li><strong>Alimentos:</strong> Pescados grasos (salmón, atún, caballa), hígado, yema de huevo</li>
+                        <li><strong>Alimentos fortificados:</strong> Leche, cereales, jugos (varía por país)</li>
+                    </ul>
+                    
+                    <p>La vitamina D continúa siendo un área de investigación activa. La suplementación debe individualizarse basándose en niveles séricos, factores de riesgo y condiciones de salud específicas.</p>
+                `
+            },
+            5: {
+                title: "Dietas basadas en plantas y salud cardiovascular",
+                category: "Investigación",
+                categoryClass: "category-research",
+                author: "Dr. Javier Torres",
+                date: "3 de Octubre, 2023",
+                time: "Lectura: 10 min",
+                image: "https://uicardiologia.com/wp-content/uploads/2021/05/Captura-de-pantalla-2021-05-04-a-las-12.20.54.png",
+                content: `
+                    <p>Un meta-análisis publicado en el <strong>Journal of the American College of Cardiology</strong> ha consolidado la evidencia sobre los beneficios cardiovasculares de las dietas basadas en plantas, analizando datos de más de 300,000 participantes durante 25 años.</p>
+                    
+                    <h3>Hallazgos principales</h3>
+                    <p>El análisis incluyó 15 estudios prospectivos y encontró que los patrones dietéticos centrados en plantas se asociaron con:</p>
+                    <ul>
+                        <li><strong>25% menor riesgo</strong> de enfermedad coronaria</li>
+                        <li><strong>32% menor riesgo</strong> de mortalidad cardiovascular</li>
+                        <li><strong>18% menor riesgo</strong> de accidente cerebrovascular</li>
+                        <li><strong>23% menor riesgo</strong> de desarrollar diabetes tipo 2</li>
+                        <li>Mejores perfiles lipídicos (LDL más bajo, HDL más alto)</li>
+                        <li>Presión arterial sistólica reducida en promedio 5 mmHg</li>
+                    </ul>
+                    
+                    <h3>Mecanismos protectores</h3>
+                    <p>Los investigadores identificaron múltiples mecanismos que explican estos beneficios:</p>
+                    
+                    <h4>Perfil lipídico mejorado:</h4>
+                    <ul>
+                        <li>Bajo contenido de grasas saturadas y colesterol</li>
+                        <li>Alto contenido de fitoesteroles que compiten con la absorción de colesterol</li>
+                        <li>Fibra soluble que se une a ácidos biliares</li>
+                    </ul>
+                    
+                    <h4>Reducción de inflamación:</h4>
+                    <ul>
+                        <li>Antioxidantes (polifenoles, carotenoides, vitamina C)</li>
+                        <li>Ácidos grasos omega-3 de origen vegetal (ALA)</li>
+                        <li>Fitoquímicos antiinflamatorios</li>
+                    </ul>
+                    
+                    <h4>Mejora de la función endotelial:</h4>
+                    <ul>
+                        <li>Mayor producción de óxido nítrico</li>
+                        <li>Reducción del estrés oxidativo</li>
+                        <li>Mejor reactividad vascular</li>
+                    </ul>
+                    
+                    <h4>Salud del microbioma:</h4>
+                    <ul>
+                        <li>Fibra prebiótica que alimenta bacterias productoras de butirato</li>
+                        <li>Reducción de TMAO (trimetilamina N-óxido) proaterogénico</li>
+                        <li>Mayor diversidad bacteriana</li>
+                    </ul>
+                    
+                    <h3>Tipos de dietas basadas en plantas</h3>
+                    <p>El estudio distinguió diferentes patrones y sus efectos:</p>
+                    
+                    <h4>Dieta vegetariana estricta (vegana):</h4>
+                    <ul>
+                        <li>Mayor reducción de colesterol LDL</li>
+                        <li>Mayor pérdida de peso</li>
+                        <li>Riesgo potencial de deficiencias si no está bien planificada</li>
+                    </ul>
+                    
+                    <h4>Dieta lacto-ovo-vegetariana:</h4>
+                    <ul>
+                        <li>Beneficios significativos con menor riesgo de deficiencias</li>
+                        <li>Incluye huevos y lácteos como fuente de B12 y proteínas</li>
+                        <li>Buena adherencia a largo plazo</li>
+                    </ul>
+                    
+                    <h4>Dieta pescetariana:</h4>
+                    <ul>
+                        <li>Combina beneficios de plantas con omega-3 marino</li>
+                        <li>Excelente perfil de ácidos grasos</li>
+                        <li>Muy baja en grasas saturadas</li>
+                    </ul>
+                    
+                    <h4>Dieta flexitariana:</h4>
+                    <ul>
+                        <li>Principalmente vegetal con consumo ocasional de carne</li>
+                        <li>Mayor adherencia para la población general</li>
+                        <li>Beneficios significativos incluso con reducción parcial</li>
+                    </ul>
+                    
+                    <h3>Nutrientes críticos a considerar</h3>
+                    <p>Las dietas basadas en plantas requieren atención especial a:</p>
+                    <ul>
+                        <li><strong>Vitamina B12:</strong> Suplementación obligatoria en veganos</li>
+                        <li><strong>Hierro:</strong> Consumir con vitamina C para mejorar absorción</li>
+                        <li><strong>Calcio:</strong> Fuentes vegetales (col rizada, brócoli, tofu con calcio)</li>
+                        <li><strong>Omega-3:</strong> Semillas de lino, chía, nueces, algas</li>
+                        <li><strong>Proteínas:</strong> Combinar legumbres con cereales para proteína completa</li>
+                        <li><strong>Yodo:</strong> Algas o sal yodada</li>
+                    </ul>
+                    
+                    <h3>Recomendaciones para la transición</h3>
+                    <p>Para quienes desean adoptar un patrón más basado en plantas:</p>
+                    <ol>
+                        <li><strong>Comienza gradualmente:</strong> Un día sin carne por semana</li>
+                        <li><strong>Reemplaza proteínas:</strong> Legumbres, tofu, tempeh en lugar de carne</li>
+                        <li><strong>Varía los vegetales:</strong> Diferentes colores para diferentes nutrientes</li>
+                        <li><strong>Incluye grasas saludables:</strong> Aguacate, nueces, semillas, aceite de oliva</li>
+                        <li><strong>Planifica las comidas:</strong> Asegura equilibrio nutricional</li>
+                        <li><strong>Consulta a un nutricionista:</strong> Para evitar deficiencias</li>
+                        <li><strong>Escucha a tu cuerpo:</strong> Ajusta según necesidades individuales</li>
+                    </ol>
+                    
+                    <p>Este meta-análisis confirma que las dietas basadas en plantas, cuando están bien planificadas, ofrecen protección significativa contra enfermedades cardiovasculares y pueden ser una estrategia efectiva para la prevención primaria y secundaria.</p>
+                `
+            },
+            6: {
+                title: "Congreso Internacional de Nutrición 2023: Lo más destacado",
+                category: "Noticia",
+                categoryClass: "category-news",
+                author: "Redacción NutriNews",
+                date: "1 de Octubre, 2023",
+                time: "Lectura: 6 min",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjIbCtNxi3vU4k42gfIWkIScjjyKqaFmNB7g&s",
+                content: `
+                    <p>El <strong>XXIV Congreso Internacional de Nutrición (ICN 2023)</strong> reunió en Buenos Aires a más de 4,000 expertos de 120 países, presentando los avances más significativos en investigación nutricional. Estos son los temas que marcaron la agenda científica.</p>
+                    
+                    <h3>Tendencias emergentes en investigación</h3>
+                    
+                    <h4>Nutrición personalizada y genómica nutricional:</h4>
+                    <ul>
+                        <li>Tests genéticos para determinar respuesta individual a nutrientes</li>
+                        <li>Algoritmos de IA para recomendaciones dietéticas personalizadas</li>
+                        <li>Microbioma como modulador de respuesta dietética</li>
+                        <li>Nutrigenética en la prevención de enfermedades crónicas</li>
+                    </ul>
+                    
+                    <h4>Alimentos funcionales y nutracéuticos:</h4>
+                    <ul>
+                        <li>Nuevos probióticos de cuarta generación</li>
+                        <li>Alimentos fermentados con beneficios específicos</li>
+                        <li>Biofortificación para abordar deficiencias nutricionales</li>
+                        <li>Sustitutos de proteína animal con perfiles completos de aminoácidos</li>
+                    </ul>
+                    
+                    <h4>Sostenibilidad y sistemas alimentarios:</h4>
+                    <ul>
+                        <li>Dietas que combinan salud humana y planetaria</li>
+                        <li>Huella hídrica y de carbono de diferentes patrones dietéticos</li>
+                        <li>Proteínas alternativas (insectos, cultivos celulares)</li>
+                        <li>Reducción del desperdicio alimentario en la cadena de valor</li>
+                    </ul>
+                    
+                    <h3>Presentaciones destacadas</h3>
+                    
+                    <h4>Estudio PREDIMED-Plus (España):</h4>
+                    <p>Nuevos resultados después de 6 años de seguimiento mostraron que la combinación de dieta mediterránea con restricción calórica y actividad física produce:</p>
+                    <ul>
+                        <li>30% mayor reducción de eventos cardiovasculares mayores</li>
+                        <li>Remisión de diabetes tipo 2 en el 18% de participantes</li>
+                        <li>Mejor salud cognitiva y menor incidencia de depresión</li>
+                        <li>Cambios favorables en marcadores de envejecimiento biológico</li>
+                    </ul>
+                    
+                    <h4>Estudio EPIC-Oxford (Reino Unido):</h4>
+                    <p>Actualización del estudio más grande sobre vegetarianos con 30 años de seguimiento:</p>
+                    <ul>
+                        <li>Vegetarianos tienen 22% menor riesgo de cáncer colorrectal</li>
+                        <li>No hay diferencia en riesgo de cáncer de mama o próstata</li>
+                        <li>Menor mortalidad por enfermedades respiratorias</li>
+                        <li>Importancia de la suplementación con B12 en resultados de salud</li>
+                    </ul>
+                    
+                    <h4>Proyecto Food4Me (Multicéntrico):</h4>
+                    <p>Primer ensayo aleatorizado de nutrición personalizada a gran escala:</p>
+                    <ul>
+                        <li>Las recomendaciones personalizadas mejoran adherencia en 35%</li>
+                        <li>Mayor efectividad en cambio de hábitos que consejo estándar</li>
+                        <li>Costo-efectividad en prevención de enfermedades crónicas</li>
+                        <li>La genética explica solo el 15% de variabilidad en respuesta dietética</li>
+                    </ul>
+                    
+                    <h3>Debates y controversias</h3>
+                    
+                    <h4>Ayuno intermitente vs. restricción calórica continua:</h4>
+                    <p>Expertos presentaron evidencia contradictoria sobre cuál estrategia es más efectiva para:</p>
+                    <ul>
+                        <li>Pérdida de peso sostenida</li>
+                        <li>Mejora de marcadores metabólicos</li>
+                        <li>Adherencia a largo plazo</li>
+                        <li>Efectos sobre masa muscular</li>
+                    </ul>
+                    <p>Consenso: Ambas son efectivas; la elección debe basarse en preferencias individuales.</p>
+                    
+                    <h4>Suplementos vs. alimentos fortificados:</h4>
+                    <p>Debate sobre la mejor estrategia para abordar deficiencias poblacionales:</p>
+                    <ul>
+                        <li>Suplementos: Más controlado, pero menor adherencia</li>
+                        <li>Fortificación: Cobertura más amplia, pero menos específica</li>
+                        <li>Biofortificación: Solución sostenible para países en desarrollo</li>
+                    </ul>
+                    
+                    <h3>Declaración de Buenos Aires 2023</h3>
+                    <p>Al cierre del congreso, se publicó una declaración conjunta que establece prioridades para la próxima década:</p>
+                    <ol>
+                        <li>Integrar sostenibilidad en todas las guías alimentarias nacionales</li>
+                        <li>Desarrollar políticas que hagan que la opción saludable sea la opción fácil</li>
+                        <li>Aumentar la inversión en investigación en nutrición personalizada</li>
+                        <li>Fortalecer la educación nutricional en todos los niveles educativos</li>
+                        <li>Crear sistemas de monitoreo global de estado nutricional</li>
+                        <li>Promover la colaboración multidisciplinaria en investigación nutricional</li>
+                    </ol>
+                    
+                    <h3>Próximos eventos</h3>
+                    <ul>
+                        <li><strong>ICN 2025:</strong> Seúl, Corea del Sur</li>
+                        <li><strong>Congreso Europeo de Nutrición 2024:</strong> Berlín, Alemania</li>
+                        <li><strong>Congreso Latinoamericano de Nutrición 2024:</strong> Lima, Perú</li>
+                    </ul>
+                    
+                    <p>El ICN 2023 confirmó que la nutrición está experimentando una transformación hacia enfoques más personalizados, sostenibles y basados en evidencia sólida, con un creciente reconocimiento de su papel central en la salud pública global.</p>
+                `
+            }
+        };
+
+        // Menu móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 650) {
+                    document.querySelector('nav').classList.remove('active');
+                    document.querySelector('.mobile-menu i').classList.add('fa-bars');
+                    document.querySelector('.mobile-menu i').classList.remove('fa-times');
+                }
+            });
+        });
+
+        // Filtros de noticias
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Mostrar/ocultar noticias según el filtro
+                newsCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal para artículos completos
+        const modal = document.getElementById('articleModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalAuthor = document.getElementById('modalAuthor');
+        const modalDate = document.getElementById('modalDate');
+        const modalTime = document.getElementById('modalTime');
+        const modalImage = document.getElementById('modalImage');
+        const modalContent = document.getElementById('modalContent');
+
+        // Abrir modal al hacer clic en una tarjeta
+        document.querySelectorAll('.news-card, .read-more').forEach(element => {
+            element.addEventListener('click', function(event) {
+                // Si se hace clic en el botón "Leer artículo completo", usar la tarjeta padre
+                const card = this.classList.contains('read-more') ? 
+                    this.closest('.news-card') : this;
+                
+                const articleId = card.getAttribute('data-article');
+                
+                if (articleId && articles[articleId]) {
+                    const article = articles[articleId];
+                    
+                    // Llenar el modal con los datos del artículo
+                    modalTitle.textContent = article.title;
+                    modalCategory.textContent = article.category;
+                    modalCategory.className = `modal-category ${article.categoryClass}`;
+                    modalAuthor.textContent = article.author;
+                    modalDate.textContent = article.date;
+                    modalTime.textContent = article.time;
+                    modalImage.style.backgroundImage = `url('${article.image}')`;
+                    modalContent.innerHTML = article.content;
+                    
+                    // Mostrar el modal
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Cerrar modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Cerrar modal al hacer clic fuera del contenido
+        modal.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Suscripción al newsletter
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            
+            if (email) {
+                // Simulación de envío
+                this.innerHTML = '<div style="color: white; font-size: 1.2rem; font-weight: 600;"><i class="fas fa-check-circle"></i> ¡Gracias por suscribirte! Te hemos enviado un email de confirmación.</div>';
+                
+                // Resetear después de 5 segundos
+                setTimeout(() => {
+                    this.innerHTML = `
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <button type="submit">Suscribirse</button>
+                    `;
+                }, 5000);
+            }
+        });
+
+        // Búsqueda
+        document.querySelector('.search-box button').addEventListener('click', performSearch);
+        
+        // Permitir búsqueda con Enter
+        document.querySelector('.search-box input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        function performSearch() {
+            const searchTerm = document.querySelector('.search-box input').value.trim();
+            if (searchTerm !== '') {
+                // Buscar en los artículos
+                let results = [];
+                for (const id in articles) {
+                    const article = articles[id];
+                    const searchText = (article.title + ' ' + article.content).toLowerCase();
+                    if (searchText.includes(searchTerm.toLowerCase())) {
+                        results.push(article);
+                    }
+                }
+                
+                if (results.length > 0) {
+                    alert(`Se encontraron ${results.length} artículos relacionados con "${searchTerm}".\n\nEn una implementación completa, aquí se filtrarían y mostrarían los resultados.`);
+                } else {
+                    alert(`No se encontraron artículos relacionados con "${searchTerm}". Intenta con otros términos.`);
+                }
+            }
+        }
+
+        // Botón para volver arriba
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Efecto de carga de tarjetas
+        window.addEventListener('load', function() {
+            newsCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>
